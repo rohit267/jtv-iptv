@@ -1,0 +1,55 @@
+{
+  "summary": {
+    "totalChannels": 1123,
+    "categoriesCount": 13,
+    "languagesCount": 17
+  },
+  "topCategories": [
+    [
+      "News",
+      427
+    ],
+    [
+      "Devotional",
+      154
+    ],
+    [
+      "Entertainment",
+      140
+    ],
+    [
+      "Educational",
+      110
+    ],
+    [
+      "Music",
+      77
+    ]
+  ],
+  "topLanguages": [
+    [
+      "Hindi",
+      405
+    ],
+    [
+      "English",
+      200
+    ],
+    [
+      "Tamil",
+      90
+    ],
+    [
+      "Telugu",
+      69
+    ],
+    [
+      "Gujarati",
+      59
+    ]
+  ],
+  "recommendations": [
+    "Consider subcategorizing Entertainment channels",
+    "Hindi has many channels - consider regional subcategories"
+  ]
+}
