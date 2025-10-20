@@ -10,22 +10,22 @@ importers:
     dependencies:
       '@react-native-async-storage/async-storage':
         specifier: ^2.2.0
-        version: 2.2.0(react-native@0.82.0(@babel/core@7.28.4)(@react-native-community/cli@20.0.0(typescript@5.9.3))(@react-native/metro-config@0.82.0(@babel/core@7.28.4))(@types/react@19.2.2)(react@19.1.1))
+        version: 2.2.0(react-native-tvos@0.82.0-0)
       '@react-native-vector-icons/ionicons':
         specifier: ^12.3.0
-        version: 12.3.0(react-native@0.82.0(@babel/core@7.28.4)(@react-native-community/cli@20.0.0(typescript@5.9.3))(@react-native/metro-config@0.82.0(@babel/core@7.28.4))(@types/react@19.2.2)(react@19.1.1))(react@19.1.1)
+        version: 12.3.0(react-native-tvos@0.82.0-0)(react@19.1.1)
+      '@react-native/codegen':
+        specifier: ^0.82.0
+        version: 0.82.0(@babel/core@7.28.4)
       '@react-native/new-app-screen':
         specifier: 0.82.0
-        version: 0.82.0(@types/react@19.2.2)(react-native@0.82.0(@babel/core@7.28.4)(@react-native-community/cli@20.0.0(typescript@5.9.3))(@react-native/metro-config@0.82.0(@babel/core@7.28.4))(@types/react@19.2.2)(react@19.1.1))(react@19.1.1)
+        version: 0.82.0(@types/react@19.2.2)(react-native-tvos@0.82.0-0)(react@19.1.1)
       '@react-navigation/native':
         specifier: ^7.1.18
-        version: 7.1.18(react-native@0.82.0(@babel/core@7.28.4)(@react-native-community/cli@20.0.0(typescript@5.9.3))(@react-native/metro-config@0.82.0(@babel/core@7.28.4))(@types/react@19.2.2)(react@19.1.1))(react@19.1.1)
+        version: 7.1.18(react-native-tvos@0.82.0-0)(react@19.1.1)
       '@react-navigation/native-stack':
         specifier: ^7.3.28
-        version: 7.3.28(@react-navigation/native@7.1.18(react-native@0.82.0(@babel/core@7.28.4)(@react-native-community/cli@20.0.0(typescript@5.9.3))(@react-native/metro-config@0.82.0(@babel/core@7.28.4))(@types/react@19.2.2)(react@19.1.1))(react@19.1.1))(react-native-safe-area-context@5.6.1(react-native@0.82.0(@babel/core@7.28.4)(@react-native-community/cli@20.0.0(typescript@5.9.3))(@react-native/metro-config@0.82.0(@babel/core@7.28.4))(@types/react@19.2.2)(react@19.1.1))(react@19.1.1))(react-native-screens@4.17.1(react-native@0.82.0(@babel/core@7.28.4)(@react-native-community/cli@20.0.0(typescript@5.9.3))(@react-native/metro-config@0.82.0(@babel/core@7.28.4))(@types/react@19.2.2)(react@19.1.1))(react@19.1.1))(react-native@0.82.0(@babel/core@7.28.4)(@react-native-community/cli@20.0.0(typescript@5.9.3))(@react-native/metro-config@0.82.0(@babel/core@7.28.4))(@types/react@19.2.2)(react@19.1.1))(react@19.1.1)
-      '@types/react-native-video-player':
-        specifier: ^0.15.0
-        version: 0.15.0(react-native-video@6.17.0(react-native@0.82.0(@babel/core@7.28.4)(@react-native-community/cli@20.0.0(typescript@5.9.3))(@react-native/metro-config@0.82.0(@babel/core@7.28.4))(@types/react@19.2.2)(react@19.1.1))(react@19.1.1))(react-native@0.82.0(@babel/core@7.28.4)(@react-native-community/cli@20.0.0(typescript@5.9.3))(@react-native/metro-config@0.82.0(@babel/core@7.28.4))(@types/react@19.2.2)(react@19.1.1))(react@19.1.1)
+        version: 7.3.28(@react-navigation/native@7.1.18(react-native-tvos@0.82.0-0)(react@19.1.1))(react-native-safe-area-context@5.6.1(react-native-tvos@0.82.0-0)(react@19.1.1))(react-native-screens@4.17.1(react-native-tvos@0.82.0-0)(react@19.1.1))(react-native-tvos@0.82.0-0)(react@19.1.1)
       axios:
         specifier: ^1.12.2
         version: 1.12.2
@@ -33,29 +33,32 @@ importers:
         specifier: 19.1.1
         version: 19.1.1
       react-native:
-        specifier: 0.82.0
-        version: 0.82.0(@babel/core@7.28.4)(@react-native-community/cli@20.0.0(typescript@5.9.3))(@react-native/metro-config@0.82.0(@babel/core@7.28.4))(@types/react@19.2.2)(react@19.1.1)
+        specifier: npm:react-native-tvos@0.82.0-0
+        version: react-native-tvos@0.82.0-0(@babel/core@7.28.4)(@react-native-community/cli@20.0.0(typescript@5.9.3))(@react-native/metro-config@0.82.0(@babel/core@7.28.4))(@types/react@19.2.2)(react-native-tvos@0.82.0-0)(react@19.1.1)
       react-native-orientation-fixed:
         specifier: ^3.3.0
-        version: 3.3.0(react-native@0.82.0(@babel/core@7.28.4)(@react-native-community/cli@20.0.0(typescript@5.9.3))(@react-native/metro-config@0.82.0(@babel/core@7.28.4))(@types/react@19.2.2)(react@19.1.1))
+        version: 3.3.0(react-native-tvos@0.82.0-0)
       react-native-safe-area-context:
         specifier: ^5.5.2
-        version: 5.6.1(react-native@0.82.0(@babel/core@7.28.4)(@react-native-community/cli@20.0.0(typescript@5.9.3))(@react-native/metro-config@0.82.0(@babel/core@7.28.4))(@types/react@19.2.2)(react@19.1.1))(react@19.1.1)
+        version: 5.6.1(react-native-tvos@0.82.0-0)(react@19.1.1)
       react-native-screens:
         specifier: ^4.17.1
-        version: 4.17.1(react-native@0.82.0(@babel/core@7.28.4)(@react-native-community/cli@20.0.0(typescript@5.9.3))(@react-native/metro-config@0.82.0(@babel/core@7.28.4))(@types/react@19.2.2)(react@19.1.1))(react@19.1.1)
+        version: 4.17.1(react-native-tvos@0.82.0-0)(react@19.1.1)
       react-native-toast-message:
         specifier: ^2.3.3
-        version: 2.3.3(react-native@0.82.0(@babel/core@7.28.4)(@react-native-community/cli@20.0.0(typescript@5.9.3))(@react-native/metro-config@0.82.0(@babel/core@7.28.4))(@types/react@19.2.2)(react@19.1.1))(react@19.1.1)
+        version: 2.3.3(react-native-tvos@0.82.0-0)(react@19.1.1)
       react-native-vector-icons:
         specifier: ^10.3.0
         version: 10.3.0
       react-native-video:
         specifier: ^6.17.0
-        version: 6.17.0(react-native@0.82.0(@babel/core@7.28.4)(@react-native-community/cli@20.0.0(typescript@5.9.3))(@react-native/metro-config@0.82.0(@babel/core@7.28.4))(@types/react@19.2.2)(react@19.1.1))(react@19.1.1)
+        version: 6.17.0(react-native-tvos@0.82.0-0)(react@19.1.1)
+      react-native-video-controls:
+        specifier: ^2.8.1
+        version: 2.8.1(react-native-tvos@0.82.0-0)(react-native-video@6.17.0(react-native-tvos@0.82.0-0)(react@19.1.1))
       react-native-webview:
         specifier: ^13.16.0
-        version: 13.16.0(react-native@0.82.0(@babel/core@7.28.4)(@react-native-community/cli@20.0.0(typescript@5.9.3))(@react-native/metro-config@0.82.0(@babel/core@7.28.4))(@types/react@19.2.2)(react@19.1.1))(react@19.1.1)
+        version: 13.16.0(react-native-tvos@0.82.0-0)(react@19.1.1)
     devDependencies:
       '@babel/core':
         specifier: ^7.25.2
@@ -96,6 +99,9 @@ importers:
       '@types/react-native-vector-icons':
         specifier: ^6.4.18
         version: 6.4.18
+      '@types/react-native-video':
+        specifier: ^5.0.20
+        version: 5.0.20(@babel/core@7.28.4)(@react-native-community/cli@20.0.0(typescript@5.9.3))(@react-native/metro-config@0.82.0(@babel/core@7.28.4))(react@19.1.1)
       '@types/react-test-renderer':
         specifier: ^19.1.0
         version: 19.1.0
@@ -968,6 +974,17 @@ packages:
     engines: {node: '>=18'}
     hasBin: true
 
+  '@react-native-tvos/virtualized-lists@0.82.0-0':
+    resolution: {integrity: sha512-qnWnQL+Tjr+IC1itb7nwr82IAGQs9kOPAVL+4usBCK+yZtRSvJnyhVee+MZ8IMxBA64FQ8gfCrxIU8eq0KWAKQ==}
+    engines: {node: '>= 20.19.4'}
+    peerDependencies:
+      '@types/react': ^19.1.1
+      react: '*'
+      react-native: '*'
+    peerDependenciesMeta:
+      '@types/react':
+        optional: true
+
   '@react-native-vector-icons/common@12.3.0':
     resolution: {integrity: sha512-5GMBcLBkA0MuciweYcrSyvi9fYGanfVnE2J+pwHx1QiaVgTaoCm4rylJgSS77MVI5qUiGh7aJpqq5afSz2U4bw==}
     engines: {node: '>= 18.0.0'}
@@ -1174,9 +1191,8 @@ packages:
   '@types/react-native-vector-icons@6.4.18':
     resolution: {integrity: sha512-YGlNWb+k5laTBHd7+uZowB9DpIK3SXUneZqAiKQaj1jnJCZM0x71GDim5JCTMi4IFkhc9m8H/Gm28T5BjyivUw==}
 
-  '@types/react-native-video-player@0.15.0':
-    resolution: {integrity: sha512-lU575cZrIuz9FmA5/mAH59wgIIxJQp+8wp4Ts852gpLMZvGzvSBKc93aNN83C+FlUyghW40A/WSoYMykqtje6A==}
-    deprecated: This is a stub types definition. react-native-video-player provides its own type definitions, so you do not need this installed.
+  '@types/react-native-video@5.0.20':
+    resolution: {integrity: sha512-CdD4T43uEKzTNJ/RylTDViNuGuyOPWQUEuA1Y9GY8T+HiE9cwYw1zQNqk8a7zz9GHamlPfJQ+bYoEE9OWjZ/6g==}
 
   '@types/react-native@0.70.19':
     resolution: {integrity: sha512-c6WbyCgWTBgKKMESj/8b4w+zWcZSsCforson7UdXtXMecG3MxCinYi6ihhrHVPyUrVzORsvEzK8zg32z4pK6Sg==}
@@ -3084,17 +3100,27 @@ packages:
       react: '*'
       react-native: '*'
 
+  react-native-tvos@0.82.0-0:
+    resolution: {integrity: sha512-WXGGPuS/snbCpDyDXoVL6ZNSfL5TlQUaSLkgubNYQZCvNRvpZjT6e2kez9cnAgZdjkA1gMpbCmqXq9gI+92MzQ==}
+    engines: {node: '>= 20.19.4'}
+    hasBin: true
+    peerDependencies:
+      '@types/react': ^19.1.1
+      react: ^19.1.1
+    peerDependenciesMeta:
+      '@types/react':
+        optional: true
+
   react-native-vector-icons@10.3.0:
     resolution: {integrity: sha512-IFQ0RE57819hOUdFvgK4FowM5aMXg7C7XKsuGLevqXkkIJatc3QopN0wYrb2IrzUgmdpfP+QVIbI3S6h7M0btw==}
     deprecated: react-native-vector-icons package has moved to a new model of per-icon-family packages. See the https://github.com/oblador/react-native-vector-icons/blob/master/MIGRATION.md on how to migrate
     hasBin: true
 
-  react-native-video-player@0.16.3:
-    resolution: {integrity: sha512-7FMPl2uO9HRkklAaAGqtuAx+8qphbluacWTxyOhV19AOLc0GC4hkD0FrQoj6ksmgrwFJEXIkBlWkkfu1GS1YyA==}
+  react-native-video-controls@2.8.1:
+    resolution: {integrity: sha512-dBmrE3TAKaR1gYMfbukjAM6Xo8OMZyRrxPzZtnaUgWcvGo11PQwzaI/j8HPD5fLgO+rlweP2pDpEJyIBsJvJkw==}
     peerDependencies:
-      react: '*'
-      react-native: '*'
-      react-native-video: ^6.8.0
+      react-native: '>=0.46.0'
+      react-native-video: '>=2.0.0'
 
   react-native-video@6.17.0:
     resolution: {integrity: sha512-sslmQo5paSNLmSJ93t3lkC7kl4yFGIc+LWoBdu44hkL4EKG7OIZNd5iaX+/SedAdqecifJrOZHAozxHzVh3TsQ==}
@@ -4792,10 +4818,10 @@ snapshots:
       '@nodelib/fs.scandir': 2.1.5
       fastq: 1.19.1
 
-  '@react-native-async-storage/async-storage@2.2.0(react-native@0.82.0(@babel/core@7.28.4)(@react-native-community/cli@20.0.0(typescript@5.9.3))(@react-native/metro-config@0.82.0(@babel/core@7.28.4))(@types/react@19.2.2)(react@19.1.1))':
+  '@react-native-async-storage/async-storage@2.2.0(react-native-tvos@0.82.0-0)':
     dependencies:
       merge-options: 3.0.4
-      react-native: 0.82.0(@babel/core@7.28.4)(@react-native-community/cli@20.0.0(typescript@5.9.3))(@react-native/metro-config@0.82.0(@babel/core@7.28.4))(@types/react@19.2.2)(react@19.1.1)
+      react-native: react-native-tvos@0.82.0-0(@babel/core@7.28.4)(@react-native-community/cli@20.0.0(typescript@5.9.3))(@react-native/metro-config@0.82.0(@babel/core@7.28.4))(@types/react@19.2.2)(react-native-tvos@0.82.0-0)(react@19.1.1)
 
   '@react-native-community/cli-clean@20.0.0':
     dependencies:
@@ -4926,19 +4952,28 @@ snapshots:
       - typescript
       - utf-8-validate
 
-  '@react-native-vector-icons/common@12.3.0(react-native@0.82.0(@babel/core@7.28.4)(@react-native-community/cli@20.0.0(typescript@5.9.3))(@react-native/metro-config@0.82.0(@babel/core@7.28.4))(@types/react@19.2.2)(react@19.1.1))(react@19.1.1)':
+  '@react-native-tvos/virtualized-lists@0.82.0-0(@types/react@19.2.2)(react-native-tvos@0.82.0-0)(react@19.1.1)':
+    dependencies:
+      invariant: 2.2.4
+      nullthrows: 1.1.1
+      react: 19.1.1
+      react-native: react-native-tvos@0.82.0-0(@babel/core@7.28.4)(@react-native-community/cli@20.0.0(typescript@5.9.3))(@react-native/metro-config@0.82.0(@babel/core@7.28.4))(@types/react@19.2.2)(react-native-tvos@0.82.0-0)(react@19.1.1)
+    optionalDependencies:
+      '@types/react': 19.2.2
+
+  '@react-native-vector-icons/common@12.3.0(react-native-tvos@0.82.0-0)(react@19.1.1)':
     dependencies:
       find-up: 7.0.0
       picocolors: 1.1.1
       plist: 3.1.0
       react: 19.1.1
-      react-native: 0.82.0(@babel/core@7.28.4)(@react-native-community/cli@20.0.0(typescript@5.9.3))(@react-native/metro-config@0.82.0(@babel/core@7.28.4))(@types/react@19.2.2)(react@19.1.1)
+      react-native: react-native-tvos@0.82.0-0(@babel/core@7.28.4)(@react-native-community/cli@20.0.0(typescript@5.9.3))(@react-native/metro-config@0.82.0(@babel/core@7.28.4))(@types/react@19.2.2)(react-native-tvos@0.82.0-0)(react@19.1.1)
 
-  '@react-native-vector-icons/ionicons@12.3.0(react-native@0.82.0(@babel/core@7.28.4)(@react-native-community/cli@20.0.0(typescript@5.9.3))(@react-native/metro-config@0.82.0(@babel/core@7.28.4))(@types/react@19.2.2)(react@19.1.1))(react@19.1.1)':
+  '@react-native-vector-icons/ionicons@12.3.0(react-native-tvos@0.82.0-0)(react@19.1.1)':
     dependencies:
-      '@react-native-vector-icons/common': 12.3.0(react-native@0.82.0(@babel/core@7.28.4)(@react-native-community/cli@20.0.0(typescript@5.9.3))(@react-native/metro-config@0.82.0(@babel/core@7.28.4))(@types/react@19.2.2)(react@19.1.1))(react@19.1.1)
+      '@react-native-vector-icons/common': 12.3.0(react-native-tvos@0.82.0-0)(react@19.1.1)
       react: 19.1.1
-      react-native: 0.82.0(@babel/core@7.28.4)(@react-native-community/cli@20.0.0(typescript@5.9.3))(@react-native/metro-config@0.82.0(@babel/core@7.28.4))(@types/react@19.2.2)(react@19.1.1)
+      react-native: react-native-tvos@0.82.0-0(@babel/core@7.28.4)(@react-native-community/cli@20.0.0(typescript@5.9.3))(@react-native/metro-config@0.82.0(@babel/core@7.28.4))(@types/react@19.2.2)(react-native-tvos@0.82.0-0)(react@19.1.1)
     transitivePeerDependencies:
       - '@react-native-vector-icons/get-image'
 
@@ -5103,10 +5138,10 @@ snapshots:
       - supports-color
       - utf-8-validate
 
-  '@react-native/new-app-screen@0.82.0(@types/react@19.2.2)(react-native@0.82.0(@babel/core@7.28.4)(@react-native-community/cli@20.0.0(typescript@5.9.3))(@react-native/metro-config@0.82.0(@babel/core@7.28.4))(@types/react@19.2.2)(react@19.1.1))(react@19.1.1)':
+  '@react-native/new-app-screen@0.82.0(@types/react@19.2.2)(react-native-tvos@0.82.0-0)(react@19.1.1)':
     dependencies:
       react: 19.1.1
-      react-native: 0.82.0(@babel/core@7.28.4)(@react-native-community/cli@20.0.0(typescript@5.9.3))(@react-native/metro-config@0.82.0(@babel/core@7.28.4))(@types/react@19.2.2)(react@19.1.1)
+      react-native: react-native-tvos@0.82.0-0(@babel/core@7.28.4)(@react-native-community/cli@20.0.0(typescript@5.9.3))(@react-native/metro-config@0.82.0(@babel/core@7.28.4))(@types/react@19.2.2)(react-native-tvos@0.82.0-0)(react@19.1.1)
     optionalDependencies:
       '@types/react': 19.2.2
 
@@ -5134,36 +5169,36 @@ snapshots:
       use-latest-callback: 0.2.6(react@19.1.1)
       use-sync-external-store: 1.6.0(react@19.1.1)
 
-  '@react-navigation/elements@2.6.5(@react-navigation/native@7.1.18(react-native@0.82.0(@babel/core@7.28.4)(@react-native-community/cli@20.0.0(typescript@5.9.3))(@react-native/metro-config@0.82.0(@babel/core@7.28.4))(@types/react@19.2.2)(react@19.1.1))(react@19.1.1))(react-native-safe-area-context@5.6.1(react-native@0.82.0(@babel/core@7.28.4)(@react-native-community/cli@20.0.0(typescript@5.9.3))(@react-native/metro-config@0.82.0(@babel/core@7.28.4))(@types/react@19.2.2)(react@19.1.1))(react@19.1.1))(react-native@0.82.0(@babel/core@7.28.4)(@react-native-community/cli@20.0.0(typescript@5.9.3))(@react-native/metro-config@0.82.0(@babel/core@7.28.4))(@types/react@19.2.2)(react@19.1.1))(react@19.1.1)':
+  '@react-navigation/elements@2.6.5(@react-navigation/native@7.1.18(react-native-tvos@0.82.0-0)(react@19.1.1))(react-native-safe-area-context@5.6.1(react-native-tvos@0.82.0-0)(react@19.1.1))(react-native-tvos@0.82.0-0)(react@19.1.1)':
     dependencies:
-      '@react-navigation/native': 7.1.18(react-native@0.82.0(@babel/core@7.28.4)(@react-native-community/cli@20.0.0(typescript@5.9.3))(@react-native/metro-config@0.82.0(@babel/core@7.28.4))(@types/react@19.2.2)(react@19.1.1))(react@19.1.1)
+      '@react-navigation/native': 7.1.18(react-native-tvos@0.82.0-0)(react@19.1.1)
       color: 4.2.3
       react: 19.1.1
-      react-native: 0.82.0(@babel/core@7.28.4)(@react-native-community/cli@20.0.0(typescript@5.9.3))(@react-native/metro-config@0.82.0(@babel/core@7.28.4))(@types/react@19.2.2)(react@19.1.1)
-      react-native-safe-area-context: 5.6.1(react-native@0.82.0(@babel/core@7.28.4)(@react-native-community/cli@20.0.0(typescript@5.9.3))(@react-native/metro-config@0.82.0(@babel/core@7.28.4))(@types/react@19.2.2)(react@19.1.1))(react@19.1.1)
+      react-native: react-native-tvos@0.82.0-0(@babel/core@7.28.4)(@react-native-community/cli@20.0.0(typescript@5.9.3))(@react-native/metro-config@0.82.0(@babel/core@7.28.4))(@types/react@19.2.2)(react-native-tvos@0.82.0-0)(react@19.1.1)
+      react-native-safe-area-context: 5.6.1(react-native-tvos@0.82.0-0)(react@19.1.1)
       use-latest-callback: 0.2.6(react@19.1.1)
       use-sync-external-store: 1.6.0(react@19.1.1)
 
-  '@react-navigation/native-stack@7.3.28(@react-navigation/native@7.1.18(react-native@0.82.0(@babel/core@7.28.4)(@react-native-community/cli@20.0.0(typescript@5.9.3))(@react-native/metro-config@0.82.0(@babel/core@7.28.4))(@types/react@19.2.2)(react@19.1.1))(react@19.1.1))(react-native-safe-area-context@5.6.1(react-native@0.82.0(@babel/core@7.28.4)(@react-native-community/cli@20.0.0(typescript@5.9.3))(@react-native/metro-config@0.82.0(@babel/core@7.28.4))(@types/react@19.2.2)(react@19.1.1))(react@19.1.1))(react-native-screens@4.17.1(react-native@0.82.0(@babel/core@7.28.4)(@react-native-community/cli@20.0.0(typescript@5.9.3))(@react-native/metro-config@0.82.0(@babel/core@7.28.4))(@types/react@19.2.2)(react@19.1.1))(react@19.1.1))(react-native@0.82.0(@babel/core@7.28.4)(@react-native-community/cli@20.0.0(typescript@5.9.3))(@react-native/metro-config@0.82.0(@babel/core@7.28.4))(@types/react@19.2.2)(react@19.1.1))(react@19.1.1)':
+  '@react-navigation/native-stack@7.3.28(@react-navigation/native@7.1.18(react-native-tvos@0.82.0-0)(react@19.1.1))(react-native-safe-area-context@5.6.1(react-native-tvos@0.82.0-0)(react@19.1.1))(react-native-screens@4.17.1(react-native-tvos@0.82.0-0)(react@19.1.1))(react-native-tvos@0.82.0-0)(react@19.1.1)':
     dependencies:
-      '@react-navigation/elements': 2.6.5(@react-navigation/native@7.1.18(react-native@0.82.0(@babel/core@7.28.4)(@react-native-community/cli@20.0.0(typescript@5.9.3))(@react-native/metro-config@0.82.0(@babel/core@7.28.4))(@types/react@19.2.2)(react@19.1.1))(react@19.1.1))(react-native-safe-area-context@5.6.1(react-native@0.82.0(@babel/core@7.28.4)(@react-native-community/cli@20.0.0(typescript@5.9.3))(@react-native/metro-config@0.82.0(@babel/core@7.28.4))(@types/react@19.2.2)(react@19.1.1))(react@19.1.1))(react-native@0.82.0(@babel/core@7.28.4)(@react-native-community/cli@20.0.0(typescript@5.9.3))(@react-native/metro-config@0.82.0(@babel/core@7.28.4))(@types/react@19.2.2)(react@19.1.1))(react@19.1.1)
-      '@react-navigation/native': 7.1.18(react-native@0.82.0(@babel/core@7.28.4)(@react-native-community/cli@20.0.0(typescript@5.9.3))(@react-native/metro-config@0.82.0(@babel/core@7.28.4))(@types/react@19.2.2)(react@19.1.1))(react@19.1.1)
+      '@react-navigation/elements': 2.6.5(@react-navigation/native@7.1.18(react-native-tvos@0.82.0-0)(react@19.1.1))(react-native-safe-area-context@5.6.1(react-native-tvos@0.82.0-0)(react@19.1.1))(react-native-tvos@0.82.0-0)(react@19.1.1)
+      '@react-navigation/native': 7.1.18(react-native-tvos@0.82.0-0)(react@19.1.1)
       react: 19.1.1
-      react-native: 0.82.0(@babel/core@7.28.4)(@react-native-community/cli@20.0.0(typescript@5.9.3))(@react-native/metro-config@0.82.0(@babel/core@7.28.4))(@types/react@19.2.2)(react@19.1.1)
-      react-native-safe-area-context: 5.6.1(react-native@0.82.0(@babel/core@7.28.4)(@react-native-community/cli@20.0.0(typescript@5.9.3))(@react-native/metro-config@0.82.0(@babel/core@7.28.4))(@types/react@19.2.2)(react@19.1.1))(react@19.1.1)
-      react-native-screens: 4.17.1(react-native@0.82.0(@babel/core@7.28.4)(@react-native-community/cli@20.0.0(typescript@5.9.3))(@react-native/metro-config@0.82.0(@babel/core@7.28.4))(@types/react@19.2.2)(react@19.1.1))(react@19.1.1)
+      react-native: react-native-tvos@0.82.0-0(@babel/core@7.28.4)(@react-native-community/cli@20.0.0(typescript@5.9.3))(@react-native/metro-config@0.82.0(@babel/core@7.28.4))(@types/react@19.2.2)(react-native-tvos@0.82.0-0)(react@19.1.1)
+      react-native-safe-area-context: 5.6.1(react-native-tvos@0.82.0-0)(react@19.1.1)
+      react-native-screens: 4.17.1(react-native-tvos@0.82.0-0)(react@19.1.1)
       warn-once: 0.1.1
     transitivePeerDependencies:
       - '@react-native-masked-view/masked-view'
 
-  '@react-navigation/native@7.1.18(react-native@0.82.0(@babel/core@7.28.4)(@react-native-community/cli@20.0.0(typescript@5.9.3))(@react-native/metro-config@0.82.0(@babel/core@7.28.4))(@types/react@19.2.2)(react@19.1.1))(react@19.1.1)':
+  '@react-navigation/native@7.1.18(react-native-tvos@0.82.0-0)(react@19.1.1)':
     dependencies:
       '@react-navigation/core': 7.12.4(react@19.1.1)
       escape-string-regexp: 4.0.0
       fast-deep-equal: 3.1.3
       nanoid: 3.3.11
       react: 19.1.1
-      react-native: 0.82.0(@babel/core@7.28.4)(@react-native-community/cli@20.0.0(typescript@5.9.3))(@react-native/metro-config@0.82.0(@babel/core@7.28.4))(@types/react@19.2.2)(react@19.1.1)
+      react-native: react-native-tvos@0.82.0-0(@babel/core@7.28.4)(@react-native-community/cli@20.0.0(typescript@5.9.3))(@react-native/metro-config@0.82.0(@babel/core@7.28.4))(@types/react@19.2.2)(react-native-tvos@0.82.0-0)(react@19.1.1)
       use-latest-callback: 0.2.6(react@19.1.1)
 
   '@react-navigation/routers@7.5.1':
@@ -5237,13 +5272,18 @@ snapshots:
       '@types/react': 19.2.2
       '@types/react-native': 0.70.19
 
-  '@types/react-native-video-player@0.15.0(react-native-video@6.17.0(react-native@0.82.0(@babel/core@7.28.4)(@react-native-community/cli@20.0.0(typescript@5.9.3))(@react-native/metro-config@0.82.0(@babel/core@7.28.4))(@types/react@19.2.2)(react@19.1.1))(react@19.1.1))(react-native@0.82.0(@babel/core@7.28.4)(@react-native-community/cli@20.0.0(typescript@5.9.3))(@react-native/metro-config@0.82.0(@babel/core@7.28.4))(@types/react@19.2.2)(react@19.1.1))(react@19.1.1)':
+  '@types/react-native-video@5.0.20(@babel/core@7.28.4)(@react-native-community/cli@20.0.0(typescript@5.9.3))(@react-native/metro-config@0.82.0(@babel/core@7.28.4))(react@19.1.1)':
     dependencies:
-      react-native-video-player: 0.16.3(react-native-video@6.17.0(react-native@0.82.0(@babel/core@7.28.4)(@react-native-community/cli@20.0.0(typescript@5.9.3))(@react-native/metro-config@0.82.0(@babel/core@7.28.4))(@types/react@19.2.2)(react@19.1.1))(react@19.1.1))(react-native@0.82.0(@babel/core@7.28.4)(@react-native-community/cli@20.0.0(typescript@5.9.3))(@react-native/metro-config@0.82.0(@babel/core@7.28.4))(@types/react@19.2.2)(react@19.1.1))(react@19.1.1)
+      '@types/react': 19.2.2
+      react-native: 0.82.0(@babel/core@7.28.4)(@react-native-community/cli@20.0.0(typescript@5.9.3))(@react-native/metro-config@0.82.0(@babel/core@7.28.4))(@types/react@19.2.2)(react@19.1.1)
     transitivePeerDependencies:
+      - '@babel/core'
+      - '@react-native-community/cli'
+      - '@react-native/metro-config'
+      - bufferutil
       - react
-      - react-native
-      - react-native-video
+      - supports-color
+      - utf-8-validate
 
   '@types/react-native@0.70.19':
     dependencies:
@@ -7611,49 +7651,98 @@ snapshots:
 
   react-is@19.2.0: {}
 
-  react-native-orientation-fixed@3.3.0(react-native@0.82.0(@babel/core@7.28.4)(@react-native-community/cli@20.0.0(typescript@5.9.3))(@react-native/metro-config@0.82.0(@babel/core@7.28.4))(@types/react@19.2.2)(react@19.1.1)):
+  react-native-orientation-fixed@3.3.0(react-native-tvos@0.82.0-0):
     dependencies:
-      react-native: 0.82.0(@babel/core@7.28.4)(@react-native-community/cli@20.0.0(typescript@5.9.3))(@react-native/metro-config@0.82.0(@babel/core@7.28.4))(@types/react@19.2.2)(react@19.1.1)
+      react-native: react-native-tvos@0.82.0-0(@babel/core@7.28.4)(@react-native-community/cli@20.0.0(typescript@5.9.3))(@react-native/metro-config@0.82.0(@babel/core@7.28.4))(@types/react@19.2.2)(react-native-tvos@0.82.0-0)(react@19.1.1)
 
-  react-native-safe-area-context@5.6.1(react-native@0.82.0(@babel/core@7.28.4)(@react-native-community/cli@20.0.0(typescript@5.9.3))(@react-native/metro-config@0.82.0(@babel/core@7.28.4))(@types/react@19.2.2)(react@19.1.1))(react@19.1.1):
+  react-native-safe-area-context@5.6.1(react-native-tvos@0.82.0-0)(react@19.1.1):
     dependencies:
       react: 19.1.1
-      react-native: 0.82.0(@babel/core@7.28.4)(@react-native-community/cli@20.0.0(typescript@5.9.3))(@react-native/metro-config@0.82.0(@babel/core@7.28.4))(@types/react@19.2.2)(react@19.1.1)
+      react-native: react-native-tvos@0.82.0-0(@babel/core@7.28.4)(@react-native-community/cli@20.0.0(typescript@5.9.3))(@react-native/metro-config@0.82.0(@babel/core@7.28.4))(@types/react@19.2.2)(react-native-tvos@0.82.0-0)(react@19.1.1)
 
-  react-native-screens@4.17.1(react-native@0.82.0(@babel/core@7.28.4)(@react-native-community/cli@20.0.0(typescript@5.9.3))(@react-native/metro-config@0.82.0(@babel/core@7.28.4))(@types/react@19.2.2)(react@19.1.1))(react@19.1.1):
+  react-native-screens@4.17.1(react-native-tvos@0.82.0-0)(react@19.1.1):
     dependencies:
       react: 19.1.1
       react-freeze: 1.0.4(react@19.1.1)
-      react-native: 0.82.0(@babel/core@7.28.4)(@react-native-community/cli@20.0.0(typescript@5.9.3))(@react-native/metro-config@0.82.0(@babel/core@7.28.4))(@types/react@19.2.2)(react@19.1.1)
+      react-native: react-native-tvos@0.82.0-0(@babel/core@7.28.4)(@react-native-community/cli@20.0.0(typescript@5.9.3))(@react-native/metro-config@0.82.0(@babel/core@7.28.4))(@types/react@19.2.2)(react-native-tvos@0.82.0-0)(react@19.1.1)
       warn-once: 0.1.1
 
-  react-native-toast-message@2.3.3(react-native@0.82.0(@babel/core@7.28.4)(@react-native-community/cli@20.0.0(typescript@5.9.3))(@react-native/metro-config@0.82.0(@babel/core@7.28.4))(@types/react@19.2.2)(react@19.1.1))(react@19.1.1):
+  react-native-toast-message@2.3.3(react-native-tvos@0.82.0-0)(react@19.1.1):
     dependencies:
       react: 19.1.1
-      react-native: 0.82.0(@babel/core@7.28.4)(@react-native-community/cli@20.0.0(typescript@5.9.3))(@react-native/metro-config@0.82.0(@babel/core@7.28.4))(@types/react@19.2.2)(react@19.1.1)
+      react-native: react-native-tvos@0.82.0-0(@babel/core@7.28.4)(@react-native-community/cli@20.0.0(typescript@5.9.3))(@react-native/metro-config@0.82.0(@babel/core@7.28.4))(@types/react@19.2.2)(react-native-tvos@0.82.0-0)(react@19.1.1)
+
+  react-native-tvos@0.82.0-0(@babel/core@7.28.4)(@react-native-community/cli@20.0.0(typescript@5.9.3))(@react-native/metro-config@0.82.0(@babel/core@7.28.4))(@types/react@19.2.2)(react-native-tvos@0.82.0-0)(react@19.1.1):
+    dependencies:
+      '@jest/create-cache-key-function': 29.7.0
+      '@react-native-tvos/virtualized-lists': 0.82.0-0(@types/react@19.2.2)(react-native-tvos@0.82.0-0)(react@19.1.1)
+      '@react-native/assets-registry': 0.82.0
+      '@react-native/codegen': 0.82.0(@babel/core@7.28.4)
+      '@react-native/community-cli-plugin': 0.82.0(@react-native-community/cli@20.0.0(typescript@5.9.3))(@react-native/metro-config@0.82.0(@babel/core@7.28.4))
+      '@react-native/gradle-plugin': 0.82.0
+      '@react-native/js-polyfills': 0.82.0
+      '@react-native/normalize-colors': 0.82.0
+      abort-controller: 3.0.0
+      anser: 1.4.10
+      ansi-regex: 5.0.1
+      babel-jest: 29.7.0(@babel/core@7.28.4)
+      babel-plugin-syntax-hermes-parser: 0.32.0
+      base64-js: 1.5.1
+      commander: 12.1.0
+      flow-enums-runtime: 0.0.6
+      glob: 7.2.3
+      hermes-compiler: 0.0.0
+      invariant: 2.2.4
+      jest-environment-node: 29.7.0
+      memoize-one: 5.2.1
+      metro-runtime: 0.83.3
+      metro-source-map: 0.83.3
+      nullthrows: 1.1.1
+      pretty-format: 29.7.0
+      promise: 8.3.0
+      react: 19.1.1
+      react-devtools-core: 6.1.5
+      react-refresh: 0.14.2
+      regenerator-runtime: 0.13.11
+      scheduler: 0.26.0
+      semver: 7.7.3
+      stacktrace-parser: 0.1.11
+      whatwg-fetch: 3.6.20
+      ws: 6.2.3
+      yargs: 17.7.2
+    optionalDependencies:
+      '@types/react': 19.2.2
+    transitivePeerDependencies:
+      - '@babel/core'
+      - '@react-native-community/cli'
+      - '@react-native/metro-config'
+      - bufferutil
+      - react-native
+      - supports-color
+      - utf-8-validate
 
   react-native-vector-icons@10.3.0:
     dependencies:
       prop-types: 15.8.1
       yargs: 16.2.0
 
-  react-native-video-player@0.16.3(react-native-video@6.17.0(react-native@0.82.0(@babel/core@7.28.4)(@react-native-community/cli@20.0.0(typescript@5.9.3))(@react-native/metro-config@0.82.0(@babel/core@7.28.4))(@types/react@19.2.2)(react@19.1.1))(react@19.1.1))(react-native@0.82.0(@babel/core@7.28.4)(@react-native-community/cli@20.0.0(typescript@5.9.3))(@react-native/metro-config@0.82.0(@babel/core@7.28.4))(@types/react@19.2.2)(react@19.1.1))(react@19.1.1):
+  react-native-video-controls@2.8.1(react-native-tvos@0.82.0-0)(react-native-video@6.17.0(react-native-tvos@0.82.0-0)(react@19.1.1)):
+    dependencies:
+      lodash: 4.17.21
+      react-native: react-native-tvos@0.82.0-0(@babel/core@7.28.4)(@react-native-community/cli@20.0.0(typescript@5.9.3))(@react-native/metro-config@0.82.0(@babel/core@7.28.4))(@types/react@19.2.2)(react-native-tvos@0.82.0-0)(react@19.1.1)
+      react-native-video: 6.17.0(react-native-tvos@0.82.0-0)(react@19.1.1)
+
+  react-native-video@6.17.0(react-native-tvos@0.82.0-0)(react@19.1.1):
     dependencies:
       react: 19.1.1
-      react-native: 0.82.0(@babel/core@7.28.4)(@react-native-community/cli@20.0.0(typescript@5.9.3))(@react-native/metro-config@0.82.0(@babel/core@7.28.4))(@types/react@19.2.2)(react@19.1.1)
-      react-native-video: 6.17.0(react-native@0.82.0(@babel/core@7.28.4)(@react-native-community/cli@20.0.0(typescript@5.9.3))(@react-native/metro-config@0.82.0(@babel/core@7.28.4))(@types/react@19.2.2)(react@19.1.1))(react@19.1.1)
+      react-native: react-native-tvos@0.82.0-0(@babel/core@7.28.4)(@react-native-community/cli@20.0.0(typescript@5.9.3))(@react-native/metro-config@0.82.0(@babel/core@7.28.4))(@types/react@19.2.2)(react-native-tvos@0.82.0-0)(react@19.1.1)
 
-  react-native-video@6.17.0(react-native@0.82.0(@babel/core@7.28.4)(@react-native-community/cli@20.0.0(typescript@5.9.3))(@react-native/metro-config@0.82.0(@babel/core@7.28.4))(@types/react@19.2.2)(react@19.1.1))(react@19.1.1):
-    dependencies:
-      react: 19.1.1
-      react-native: 0.82.0(@babel/core@7.28.4)(@react-native-community/cli@20.0.0(typescript@5.9.3))(@react-native/metro-config@0.82.0(@babel/core@7.28.4))(@types/react@19.2.2)(react@19.1.1)
-
-  react-native-webview@13.16.0(react-native@0.82.0(@babel/core@7.28.4)(@react-native-community/cli@20.0.0(typescript@5.9.3))(@react-native/metro-config@0.82.0(@babel/core@7.28.4))(@types/react@19.2.2)(react@19.1.1))(react@19.1.1):
+  react-native-webview@13.16.0(react-native-tvos@0.82.0-0)(react@19.1.1):
     dependencies:
       escape-string-regexp: 4.0.0
       invariant: 2.2.4
       react: 19.1.1
-      react-native: 0.82.0(@babel/core@7.28.4)(@react-native-community/cli@20.0.0(typescript@5.9.3))(@react-native/metro-config@0.82.0(@babel/core@7.28.4))(@types/react@19.2.2)(react@19.1.1)
+      react-native: react-native-tvos@0.82.0-0(@babel/core@7.28.4)(@react-native-community/cli@20.0.0(typescript@5.9.3))(@react-native/metro-config@0.82.0(@babel/core@7.28.4))(@types/react@19.2.2)(react-native-tvos@0.82.0-0)(react@19.1.1)
 
   react-native@0.82.0(@babel/core@7.28.4)(@react-native-community/cli@20.0.0(typescript@5.9.3))(@react-native/metro-config@0.82.0(@babel/core@7.28.4))(@types/react@19.2.2)(react@19.1.1):
     dependencies:
