@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { isMobileDevice } from "../utils/deviceUtils";
 import {
   Channel,
@@ -10,13 +10,14 @@ import {
 
 interface UseListScreenProps {
   navigation: any;
+  route?: any;
 }
 
-export const useListScreen = ({ navigation }: UseListScreenProps) => {
+export const useListScreen = ({ navigation, route }: UseListScreenProps) => {
   const [channels, setChannels] = useState<Channel[]>([]);
   const [originalChannels, setOriginalChannels] = useState<Channel[]>([]);
   const [recents, setRecents] = useState<Channel[]>([]);
-  const [selectedLanguage, setSelectedLanguage] = useState(1);
+  const [selectedLanguage, setSelectedLanguage] = useState(0); // All languages as default
   const [search, setSearch] = useState("");
   const [loading, setLoading] = useState(true);
   const [headerFocused, setHeaderFocused] = useState(false);
@@ -27,11 +28,71 @@ export const useListScreen = ({ navigation }: UseListScreenProps) => {
     useState<Channel | null>(null);
   const [forceEmbeddedMode, setForceEmbeddedMode] = useState(false);
   const firstChannelRef = useRef<any>(null);
+  const lastFullscreenChannelRef = useRef<Channel | null>(null);
 
   useEffect(() => {
     fetchChannelData();
     setTimeout(fetchRecents, 100);
   }, []);
+
+  // Handle route params for fullscreen exit functionality
+  useEffect(() => {
+    if (route?.params?.shouldRestartPlayer && route?.params?.restartChannel) {
+      const channelToRestart = route?.params?.restartChannel;
+      console.log(
+        "Received restart request for channel:",
+        channelToRestart?.channel_name,
+      );
+
+      // Only restart on mobile devices or when forced embedded mode
+      if (isMobileDevice() || forceEmbeddedMode) {
+        console.log("Restarting embedded player from route params");
+        setTimeout(() => {
+          setCurrentPlayingChannel(channelToRestart);
+        }, 100);
+      }
+
+      // Clear the route params
+      navigation.setParams({
+        shouldRestartPlayer: false,
+        restartChannel: null,
+      });
+    }
+  }, [route?.params, navigation, forceEmbeddedMode]);
+
+  // Handle navigation focus/blur for fullscreen exit functionality
+  useEffect(() => {
+    const unsubscribeFocus = navigation.addListener("focus", () => {
+      console.log("ListScreen focused - checking if returning from fullscreen");
+
+      // Check if we have a stored channel from fullscreen and we're on mobile
+      if (
+        lastFullscreenChannelRef.current &&
+        (isMobileDevice() || forceEmbeddedMode)
+      ) {
+        console.log(
+          "Returning from fullscreen on mobile - restarting embedded player",
+        );
+        const channelToRestart = lastFullscreenChannelRef.current;
+        lastFullscreenChannelRef.current = null; // Clear the ref
+
+        // Restart the embedded player after a small delay
+        setTimeout(() => {
+          setCurrentPlayingChannel(channelToRestart);
+        }, 100);
+      }
+    });
+
+    const unsubscribeBlur = navigation.addListener("blur", () => {
+      console.log("ListScreen lost focus");
+      // Don't automatically stop player here - let goToFullscreen handle it
+    });
+
+    return () => {
+      unsubscribeFocus();
+      unsubscribeBlur();
+    };
+  }, [navigation, forceEmbeddedMode]);
 
   const fetchChannelData = async () => {
     try {
@@ -97,19 +158,17 @@ export const useListScreen = ({ navigation }: UseListScreenProps) => {
   };
 
   const playChannel = async (item: Channel) => {
-    // first remove the previous instance of the channel if it exists
+    console.log("Playing channel:", item.channel_name);
+
+    // Stop current channel first
     stopCurrentChannel();
-    // wait for a second to ensure state is updated
-    await new Promise(resolve =>
-      setTimeout(() => {
-        resolve(null);
-      }, 100),
-    );
+
+    // Add to recents immediately
     await addRecent(item);
 
     const isMobile = isMobileDevice();
     console.log(
-      "Playing channel:",
+      "Channel setup:",
       item.channel_name,
       "isMobile:",
       isMobile,
@@ -121,7 +180,10 @@ export const useListScreen = ({ navigation }: UseListScreenProps) => {
     if (isMobile || forceEmbeddedMode) {
       // On mobile or when forced, set the channel to play in the embedded player
       console.log("Setting channel for embedded player");
-      setCurrentPlayingChannel(item);
+      // Use a small delay to ensure the previous player is fully stopped
+      setTimeout(() => {
+        setCurrentPlayingChannel(item);
+      }, 50);
     } else {
       // On TV/tablet, navigate to fullscreen player
       console.log("Navigating to fullscreen player");
@@ -131,15 +193,20 @@ export const useListScreen = ({ navigation }: UseListScreenProps) => {
 
   const goToFullscreen = (channel: Channel) => {
     console.log("goToFullscreen called with channel:", channel.channel_name);
-    // Stop the current embedded player first
+    // Immediately stop and clear the embedded player to stop bandwidth usage
     setCurrentPlayingChannel(null);
+    // Store channel for restart when coming back from fullscreen (mobile functionality)
+    lastFullscreenChannelRef.current = channel;
     // Navigate to fullscreen player
     navigation.navigate("player", { channel });
   };
 
-  const stopCurrentChannel = () => {
+  const stopCurrentChannel = useCallback(() => {
+    console.log("Stopping current channel and clearing all refs");
     setCurrentPlayingChannel(null);
-  };
+    lastFullscreenChannelRef.current = null;
+    // Don't modify forceEmbeddedMode here as it's a user preference
+  }, []);
 
   const toggleEmbeddedMode = () => {
     setForceEmbeddedMode(!forceEmbeddedMode);
@@ -219,7 +286,7 @@ export const useListScreen = ({ navigation }: UseListScreenProps) => {
     setFocusedLanguageIndex,
     getChannelsByGenre,
 
-    // Config
+    // Config (dynamically updated)
     languages: config.languages,
   };
 };

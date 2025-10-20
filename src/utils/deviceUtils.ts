@@ -19,8 +19,9 @@ export const getDeviceInfo = (): DeviceInfo => {
   // TV detection - React Native TV OS
   const isTV = Platform.isTV;
 
-  // Mobile detection - Android mobile (not TV)
-  const isMobile = Platform.OS === "android" && !Platform.isTV;
+  // Mobile detection - Android mobile (not TV) or iOS
+  const isMobile =
+    (Platform.OS === "android" && !Platform.isTV) || Platform.OS === "ios";
 
   // Tablet detection - not applicable in this context, defaulting to false
   const isTablet = false;
@@ -49,7 +50,8 @@ export const getDeviceInfo = (): DeviceInfo => {
  * Simplified check for mobile devices
  */
 export const isMobileDevice = (): boolean => {
-  return getDeviceInfo().isMobile;
+  // Include both Android mobile and iOS devices as mobile
+  return (Platform.OS === "android" && !Platform.isTV) || Platform.OS === "ios";
 };
 
 /**

@@ -31,8 +31,8 @@ export class StorageService {
       await AsyncStorage.setItem("baseUrl", url);
       Toast.show({
         type: "success",
-        text1: "Server Connected",
-        text2: "Successfully connected to server",
+        text1: "Playlist Loaded",
+        text2: "Successfully loaded M3U playlist",
         position: "bottom",
         visibilityTime: 2000,
       });
@@ -40,8 +40,8 @@ export class StorageService {
       console.error("Error saving base URL:", error);
       Toast.show({
         type: "error",
-        text1: "Connection Failed",
-        text2: "Unable to connect to server",
+        text1: "Loading Failed",
+        text2: "Unable to load M3U playlist",
         position: "bottom",
         visibilityTime: 3000,
       });

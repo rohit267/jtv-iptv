@@ -1,5 +1,5 @@
-import AsyncStorage from '@react-native-async-storage/async-storage';
-import axios from 'axios';
+import AsyncStorage from "@react-native-async-storage/async-storage";
+import axios from "axios";
 
 // Custom M3U8 parser interfaces
 interface M3U8Segment {
@@ -22,88 +22,120 @@ interface M3U8Manifest {
   version?: number;
 }
 
-export const config = {
+// Dynamic config that can be updated at runtime
+let dynamicConfig = {
   styles: {
-    accent: '#bd3c33',
-    textColor: '#ffffff',
+    accent: "#bd3c33",
+    textColor: "#ffffff",
   },
-  channelLogoBaseUrl: 'https://jiotv.catchup.cdn.jio.com/dare_images/images/',
-  playerUrl: '/live/h/{id}.m3u8',
-  webviewPlayerUrl: '/player',
+  channelLogoBaseUrl: "https://jiotv.catchup.cdn.jio.com/dare_images/images/",
+  playerUrl: "/live/h/{id}.m3u8",
+  webviewPlayerUrl: "/player",
   genreMap: [
     {
+      key: 0,
+      value: "Others", // Default category for uncategorized channels
+    },
+    {
       key: 10,
-      value: 'Infotainment',
+      value: "Infotainment",
     },
     {
       key: 6,
-      value: 'Movies',
+      value: "Movies",
     },
     {
       key: 12,
-      value: 'News',
+      value: "News",
     },
     {
       key: 8,
-      value: 'Sports',
+      value: "Sports",
     },
     {
       key: 5,
-      value: 'Entertainment',
+      value: "Entertainment",
     },
     {
       key: 13,
-      value: 'Music',
+      value: "Music",
     },
     {
       key: 7,
-      value: 'Kids',
+      value: "Kids",
     },
     {
       key: 9,
-      value: 'Lifestyle',
+      value: "Lifestyle",
     },
     {
       key: 15,
-      value: 'Devotional',
+      value: "Devotional",
     },
     {
       key: 0x10,
-      value: 'Business',
+      value: "Business",
     },
     {
       key: 17,
-      value: 'Educational',
+      value: "Educational",
     },
     {
       key: 18,
-      value: 'Shopping',
+      value: "Shopping",
     },
     {
       key: 19,
-      value: 'JioDarshan',
+      value: "JioDarshan",
     },
   ],
   languages: [
-    'All',
-    'Hindi',
-    'Marathi',
-    'Punjabi',
-    'Urdu',
-    'Bengali',
-    'English',
-    'Malayalam',
-    'Tamil',
-    'Gujarati',
-    'Odia',
-    'Telugu',
-    'Bhojpuri',
-    'Kannada',
-    'Assamese',
-    'Nepali',
-    'French',
+    "All",
+    "English", // Default language moved to top
+    "Hindi",
+    "Marathi",
+    "Punjabi",
+    "Urdu",
+    "Bengali",
+    "Malayalam",
+    "Tamil",
+    "Gujarati",
+    "Odia",
+    "Telugu",
+    "Bhojpuri",
+    "Kannada",
+    "Assamese",
+    "Nepali",
+    "French",
   ],
 };
+
+// Export config as a getter to always return current state
+export const config = {
+  get styles() {
+    return dynamicConfig.styles;
+  },
+  get channelLogoBaseUrl() {
+    return dynamicConfig.channelLogoBaseUrl;
+  },
+  get playerUrl() {
+    return dynamicConfig.playerUrl;
+  },
+  get webviewPlayerUrl() {
+    return dynamicConfig.webviewPlayerUrl;
+  },
+  get genreMap() {
+    return dynamicConfig.genreMap;
+  },
+  get languages() {
+    return dynamicConfig.languages;
+  },
+};
+
+// Function to update config at runtime
+export function updateConfig(newConfig: Partial<typeof dynamicConfig>) {
+  dynamicConfig = { ...dynamicConfig, ...newConfig };
+}
 
 export type Channel = {
   channel_id: string;
@@ -116,20 +148,20 @@ export type Channel = {
 
 export async function setItem(key: string, value: any) {
   //@ts-ignore
-  if (typeof value === 'object' || typeof value === 'array')
+  if (typeof value === "object" || typeof value === "array")
     value = JSON.stringify(value);
   return AsyncStorage.setItem(key, value);
 }
 
 export async function getItem(key: string) {
-  console.log('key', key);
+  console.log("key", key);
   return AsyncStorage.getItem(key);
 }
 
-// Custom M3U8 parser function
+// Enhanced M3U8/M3U parser function to handle various formats
 function parseM3U8Content(content: string): M3U8Manifest {
   const lines = content
-    .split('\n')
+    .split("\n")
     .map(line => line.trim())
     .filter(Boolean);
   const segments: M3U8Segment[] = [];
@@ -140,34 +172,43 @@ function parseM3U8Content(content: string): M3U8Manifest {
   let currentSegment: Partial<M3U8Segment> = {};
 
   for (const line of lines) {
-    if (line.startsWith('#EXT-X-VERSION:')) {
-      version = Number.parseInt(line.split(':')[1], 10);
-    } else if (line.startsWith('#EXT-X-TARGETDURATION:')) {
-      targetDuration = Number.parseInt(line.split(':')[1], 10);
-    } else if (line.startsWith('#EXTINF:')) {
+    if (line.startsWith("#EXT-X-VERSION:")) {
+      version = Number.parseInt(line.split(":")[1], 10);
+    } else if (line.startsWith("#EXT-X-TARGETDURATION:")) {
+      targetDuration = Number.parseInt(line.split(":")[1], 10);
+    } else if (line.startsWith("#EXTINF:")) {
       parseExtInfWithTvgInfo(line, currentSegment);
-    } else if (!line.startsWith('#') && line.includes('.m3u8')) {
-      // This is the stream URL
-      currentSegment.uri = line;
+    } else if (!line.startsWith("#") && line.trim()) {
+      // This is a stream URL - handle various formats (.m3u8, .m3u, .ts, or any URL)
+      const trimmedLine = line.trim();
+      if (
+        trimmedLine.startsWith("http") ||
+        trimmedLine.includes(".m3u8") ||
+        trimmedLine.includes(".m3u") ||
+        trimmedLine.includes(".ts") ||
+        trimmedLine.includes("://")
+      ) {
+        currentSegment.uri = trimmedLine;
 
-      // Push the completed segment
-      if (currentSegment.uri) {
-        segments.push({
-          uri: currentSegment.uri,
-          title: currentSegment.title,
-          duration: currentSegment.duration,
-          inf: currentSegment.inf,
-          tvgId: currentSegment.tvgId,
-          tvgName: currentSegment.tvgName,
-          tvgLogo: currentSegment.tvgLogo,
-          tvgLanguage: currentSegment.tvgLanguage,
-          tvgType: currentSegment.tvgType,
-          groupTitle: currentSegment.groupTitle,
-        });
+        // Push the completed segment
+        if (currentSegment.uri) {
+          segments.push({
+            uri: currentSegment.uri,
+            title: currentSegment.title,
+            duration: currentSegment.duration,
+            inf: currentSegment.inf,
+            tvgId: currentSegment.tvgId,
+            tvgName: currentSegment.tvgName,
+            tvgLogo: currentSegment.tvgLogo,
+            tvgLanguage: currentSegment.tvgLanguage,
+            tvgType: currentSegment.tvgType,
+            groupTitle: currentSegment.groupTitle,
+          });
+        }
+
+        // Reset for next segment
+        currentSegment = {};
       }
-
-      // Reset for next segment
-      currentSegment = {};
     }
   }
 
@@ -179,6 +220,19 @@ function parseM3U8Content(content: string): M3U8Manifest {
   };
 }
 
+// Helper function to extract attribute value using RegExp.exec()
+function extractAttribute(line: string, attrName: string): string | undefined {
+  const regex1 = new RegExp(
+    String.raw`${attrName}=["']?([^"'\s,]+(?:\s+[^"'\s,]+)*)["']?`,
+  );
+  const regex2 = new RegExp(`${attrName}="([^"]+)"`);
+
+  let match = regex1.exec(line);
+  match ??= regex2.exec(line);
+
+  return match ? match[1] : undefined;
+}
+
 // Helper function to parse EXTINF line with TVG attributes
 function parseExtInfWithTvgInfo(
   line: string,
@@ -187,51 +241,34 @@ function parseExtInfWithTvgInfo(
   currentSegment.inf = line;
 
   // Extract duration (first part after EXTINF:)
-  const durationMatch = line.match(/#EXTINF:([+-]?\d*\.?\d+)/);
+  const durationRegex = /#EXTINF:([+-]?\d*\.?\d+)/;
+  const durationMatch = durationRegex.exec(line);
   if (durationMatch) {
     currentSegment.duration = Number.parseFloat(durationMatch[1]);
   }
 
-  // Extract tvg-id
-  const tvgIdMatch = line.match(/tvg-id="([^"]+)"/);
-  if (tvgIdMatch) {
-    currentSegment.tvgId = tvgIdMatch[1];
-  }
+  // Extract TVG attributes
+  currentSegment.tvgId = extractAttribute(line, "tvg-id") || undefined;
+  currentSegment.tvgName = extractAttribute(line, "tvg-name") || undefined;
+  currentSegment.tvgLogo = extractAttribute(line, "tvg-logo") || undefined;
+  currentSegment.tvgLanguage =
+    extractAttribute(line, "tvg-language") || undefined;
+  currentSegment.tvgType = extractAttribute(line, "tvg-type") || undefined;
+  currentSegment.groupTitle =
+    extractAttribute(line, "group-title") || undefined;
 
-  // Extract tvg-name
-  const tvgNameMatch = line.match(/tvg-name="([^"]+)"/);
-  if (tvgNameMatch) {
-    currentSegment.tvgName = tvgNameMatch[1];
-  }
-
-  // Extract tvg-logo
-  const tvgLogoMatch = line.match(/tvg-logo="([^"]+)"/);
-  if (tvgLogoMatch) {
-    currentSegment.tvgLogo = tvgLogoMatch[1];
-  }
-
-  // Extract tvg-language
-  const tvgLanguageMatch = line.match(/tvg-language="([^"]+)"/);
-  if (tvgLanguageMatch) {
-    currentSegment.tvgLanguage = tvgLanguageMatch[1];
-  }
-
-  // Extract tvg-type
-  const tvgTypeMatch = line.match(/tvg-type="([^"]+)"/);
-  if (tvgTypeMatch) {
-    currentSegment.tvgType = tvgTypeMatch[1];
-  }
-
-  // Extract group-title
-  const groupTitleMatch = line.match(/group-title="([^"]+)"/);
-  if (groupTitleMatch) {
-    currentSegment.groupTitle = groupTitleMatch[1];
-  }
-
-  // Extract channel name (after the last comma)
-  const nameMatch = line.match(/,\s*([^,\n]+)\s*$/);
+  // Extract channel name (after the last comma, more flexible parsing)
+  const nameRegex = /,\s*([^,\n]+)\s*$/;
+  const nameMatch = nameRegex.exec(line);
   if (nameMatch) {
     currentSegment.title = nameMatch[1].trim();
+  } else {
+    // Fallback: try to extract from tvg-name or any text after attributes
+    const fallbackRegex = /[^,]*,\s*(.+)$/;
+    const fallbackMatch = fallbackRegex.exec(line);
+    if (fallbackMatch) {
+      currentSegment.title = fallbackMatch[1].trim();
+    }
   }
 }
 
@@ -270,7 +307,7 @@ export async function extractCategoriesAndLanguagesFromM3U8(
   };
 }
 
-// Function to update config with new categories and languages
+// Function to update config with new categories and languages and apply them
 export function updateConfigWithParsedData(
   categories: string[],
   languages: string[],
@@ -305,71 +342,127 @@ export function updateConfigWithParsedData(
     }
   }
 
+  // Update the dynamic config
+  updateConfig({
+    genreMap: newGenreMap,
+    languages: newLanguages,
+  });
+
   return {
     newGenreMap,
     newLanguages,
   };
 }
 
+// Helper function to get category ID
+function getCategoryId(segment: M3U8Segment): number {
+  const categoryName = segment.tvgType || segment.groupTitle;
+  if (!categoryName) return 0; // Default to 'Others'
+
+  const foundCategory = config.genreMap.find(
+    g => g.value.toLowerCase() === categoryName.toLowerCase(),
+  );
+  return foundCategory ? foundCategory.key : 0;
+}
+
+// Helper function to get language ID
+function getLanguageId(segment: M3U8Segment): number {
+  const languageName = segment.tvgLanguage || "English";
+  let languageId = config.languages.findIndex(
+    lang => lang.toLowerCase() === languageName.toLowerCase(),
+  );
+
+  // If language not found, default to English
+  if (languageId <= 0) {
+    const englishIndex = config.languages.indexOf("English");
+    languageId = englishIndex > 0 ? englishIndex : 1; // Fallback to index 1 if English not found
+  }
+  return languageId;
+}
+
+// Helper function to construct absolute URL
+function constructAbsoluteUrl(baseUrl: string, relativeUrl: string): string {
+  if (relativeUrl.startsWith("http")) {
+    return relativeUrl;
+  }
+
+  try {
+    const base = new URL(baseUrl);
+    const basePath = base.pathname.substring(
+      0,
+      base.pathname.lastIndexOf("/") + 1,
+    );
+    return new URL(relativeUrl, base.origin + basePath).href;
+  } catch {
+    console.warn("Could not construct absolute URL for:", relativeUrl);
+    return relativeUrl;
+  }
+}
+
+// Helper function to create channel from segment
+function createChannelFromSegment(
+  segment: M3U8Segment,
+  index: number,
+  baseUrl: string,
+): Channel {
+  const channelId =
+    segment.tvgId ||
+    (segment.uri
+      ? segment.uri
+          .split("/")
+          .pop()
+          ?.replace(/\.(m3u8?|ts)$/, "")
+      : `channel_${index}`);
+
+  const channelName =
+    segment.tvgName || segment.title || `Channel ${index + 1}`;
+  const categoryId = getCategoryId(segment);
+  const languageId = getLanguageId(segment);
+  const playUrl = constructAbsoluteUrl(baseUrl, segment.uri);
+
+  return {
+    channel_id: channelId || `channel_${index}`,
+    channel_name: channelName,
+    logoUrl: segment.tvgLogo || `${config.channelLogoBaseUrl}${channelId}.png`,
+    channelCategoryId: categoryId,
+    channelLanguageId: languageId,
+    playUrl: playUrl,
+  };
+}
+
 export async function parseM3U8ToJSON(m3u8Url: string): Promise<Channel[]> {
-  const { data } = await axios.get(m3u8Url, { responseType: 'text' });
-  console.log('M3U8 data fetched', data);
+  const { data } = await axios.get(m3u8Url, { responseType: "text" });
+  console.log("M3U8 data fetched", data.length, "characters");
 
   const manifest = parseM3U8Content(data);
+
+  // First, extract all categories and languages to update config
+  const { categories, languages } = await extractCategoriesAndLanguagesFromM3U8(
+    data,
+  );
+  console.log("Found categories:", categories);
+  console.log("Found languages:", languages);
+
+  // Update config with new categories and languages
+  updateConfigWithParsedData(categories, languages);
+
   const channels: Channel[] = [];
 
   // Parse segments and extract channel information
   if (manifest.segments && manifest.segments.length > 0) {
     for (const [index, segment] of manifest.segments.entries()) {
-      // Extract channel info from TVG attributes or fallback to defaults
-      const channelId =
-        segment.tvgId ||
-        (segment.uri
-          ? segment.uri.split('/').pop()?.replace('.m3u8', '')
-          : `channel_${index}`);
-
-      const channelName =
-        segment.tvgName || segment.title || `Channel ${index + 1}`;
-
-      // Get category ID from tvg-type or group-title
-      const categoryName =
-        segment.tvgType || segment.groupTitle || 'Entertainment';
-      const categoryId =
-        config.genreMap.find(
-          g => g.value.toLowerCase() === categoryName.toLowerCase(),
-        )?.key ||
-        config.genreMap.find(g => g.value === 'Entertainment')?.key ||
-        5;
-
-      // Get language ID from tvg-language
-      const languageName = segment.tvgLanguage || 'Hindi';
-      const languageId = config.languages.findIndex(
-        lang => lang.toLowerCase() === languageName.toLowerCase(),
-      );
-      const finalLanguageId =
-        languageId > 0 ? languageId : config.languages.indexOf('Hindi');
-
-      channels.push({
-        channel_id: channelId || `channel_${index}`,
-        channel_name: channelName,
-        logoUrl:
-          segment.tvgLogo || `${config.channelLogoBaseUrl}${channelId}.png`,
-        channelCategoryId: categoryId,
-        channelLanguageId: finalLanguageId,
-        playUrl: segment.uri,
-      });
+      channels.push(createChannelFromSegment(segment, index, m3u8Url));
     }
   }
 
-  // If no segments, create a single channel from the manifest
+  // If no segments found, treat the URL as a single stream
   if (channels.length === 0) {
-    const defaultCategory =
-      config.genreMap.find(g => g.value === 'Entertainment')?.key || 5;
-    const defaultLanguage = config.languages.indexOf('Hindi') || 1;
+    const defaultCategory = 0; // 'Others'
+    const defaultLanguage = config.languages.indexOf("English") || 1;
 
     channels.push({
-      channel_id: 'parsed_channel',
-      channel_name: 'Parsed Channel',
+      channel_id: "single_stream",
+      channel_name: "Live Stream",
       logoUrl: `${config.channelLogoBaseUrl}default.png`,
       channelCategoryId: defaultCategory,
       channelLanguageId: defaultLanguage,
@@ -377,5 +470,6 @@ export async function parseM3U8ToJSON(m3u8Url: string): Promise<Channel[]> {
     });
   }
 
+  console.log("Parsed channels:", channels.length);
   return channels;
 }

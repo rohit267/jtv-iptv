@@ -1,5 +1,6 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import Toast from "react-native-toast-message";
+import { PlaylistManager, SavedPlaylist } from "../services/PlaylistManager";
 import { StorageService } from "../services/StorageService";
 import { getItem } from "../utils/utils";
 
@@ -13,9 +14,21 @@ export const useHomeScreen = ({ navigation, params }: UseHomeScreenProps) => {
     "http://192.168.0.101:5001/playlist.m3u?q=high",
   );
   const [loading, setLoading] = useState(false);
+  const [savedPlaylists, setSavedPlaylists] = useState<SavedPlaylist[]>([]);
+  const [showPlaylistView, setShowPlaylistView] = useState(false);
 
   useEffect(() => {
     checkBaseUrl();
+    loadSavedPlaylists();
+  }, []);
+
+  const loadSavedPlaylists = useCallback(async () => {
+    try {
+      const playlists = await PlaylistManager.getSavedPlaylists();
+      setSavedPlaylists(playlists);
+    } catch (error) {
+      console.error("Error loading saved playlists:", error);
+    }
   }, []);
 
   const checkBaseUrl = async () => {
@@ -37,7 +50,7 @@ export const useHomeScreen = ({ navigation, params }: UseHomeScreenProps) => {
       Toast.show({
         type: "error",
         text1: "Invalid URL",
-        text2: "Please enter a valid server URL",
+        text2: "Please enter a valid M3U/M3U8 playlist URL",
         position: "bottom",
         visibilityTime: 3000,
       });
@@ -63,10 +76,108 @@ export const useHomeScreen = ({ navigation, params }: UseHomeScreenProps) => {
   const handleClearStorage = async () => {
     try {
       await StorageService.clearAll();
+      await PlaylistManager.clearAllPlaylists();
+      setSavedPlaylists([]);
     } catch (error) {
       console.error("Error clearing storage:", error);
     }
   };
+
+  const handleOpenPlaylist = useCallback(
+    async (playlist: SavedPlaylist) => {
+      setUrl(playlist.url);
+      setLoading(true);
+      try {
+        // Update last used timestamp
+        playlist.lastUsed = new Date().toISOString();
+        await PlaylistManager.updatePlaylist(playlist);
+
+        // Set as current playlist and navigate
+        await StorageService.setBaseUrl(playlist.url);
+        setTimeout(() => {
+          navigation.reset({
+            index: 0,
+            routes: [{ name: "list" }],
+          });
+        }, 500);
+      } catch (error) {
+        console.error("Error opening playlist:", error);
+      } finally {
+        setLoading(false);
+      }
+    },
+    [navigation],
+  );
+
+  const handleDeletePlaylist = useCallback(
+    async (playlistId: string) => {
+      try {
+        await PlaylistManager.deletePlaylist(playlistId);
+        await loadSavedPlaylists();
+      } catch (error) {
+        console.error("Error deleting playlist:", error);
+      }
+    },
+    [loadSavedPlaylists],
+  );
+
+  const handleAddNewPlaylist = useCallback(
+    async (playlistUrl: string, name?: string) => {
+      try {
+        await PlaylistManager.savePlaylist(playlistUrl, name);
+        await loadSavedPlaylists();
+      } catch (error) {
+        console.error("Error adding playlist:", error);
+      }
+    },
+    [loadSavedPlaylists],
+  );
+
+  const handleClearAllPlaylists = useCallback(async () => {
+    try {
+      await PlaylistManager.clearAllPlaylists();
+      setSavedPlaylists([]);
+    } catch (error) {
+      console.error("Error clearing playlists:", error);
+    }
+  }, []);
+
+  const handleTogglePlaylistView = useCallback(() => {
+    setShowPlaylistView(!showPlaylistView);
+  }, [showPlaylistView]);
+
+  const handleConnectAndSave = useCallback(async () => {
+    if (!url.trim()) {
+      Toast.show({
+        type: "error",
+        text1: "Invalid URL",
+        text2: "Please enter a valid M3U/M3U8 playlist URL",
+        position: "bottom",
+        visibilityTime: 3000,
+      });
+      return;
+    }
+
+    setLoading(true);
+    try {
+      // Save the playlist first
+      await PlaylistManager.savePlaylist(url);
+      await loadSavedPlaylists();
+
+      // Then connect to it
+      await StorageService.setBaseUrl(url);
+      setTimeout(() => {
+        navigation.reset({
+          index: 0,
+          routes: [{ name: "list" }],
+        });
+      }, 500);
+    } catch (error) {
+      console.error("Error connecting to server:", error);
+    } finally {
+      setLoading(false);
+    }
+  }, [url, navigation, loadSavedPlaylists]);
 
   return {
     url,
@@ -74,5 +185,13 @@ export const useHomeScreen = ({ navigation, params }: UseHomeScreenProps) => {
     loading,
     handleConnect,
     handleClearStorage,
+    savedPlaylists,
+    showPlaylistView,
+    handleOpenPlaylist,
+    handleDeletePlaylist,
+    handleAddNewPlaylist,
+    handleClearAllPlaylists,
+    handleTogglePlaylistView,
+    handleConnectAndSave,
   };
 };

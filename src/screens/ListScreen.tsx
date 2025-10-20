@@ -1,5 +1,7 @@
 import React from "react";
 import {
+  AppState,
+  BackHandler,
   ScrollView,
   StatusBar,
   Text,
@@ -17,9 +19,10 @@ import { config } from "../utils/utils";
 
 interface ListScreenProps {
   readonly navigation: any;
+  readonly route?: any;
 }
 
-export default function ListScreen({ navigation }: ListScreenProps) {
+export default function ListScreen({ navigation, route }: ListScreenProps) {
   const {
     recents,
     selectedLanguage,
@@ -32,6 +35,7 @@ export default function ListScreen({ navigation }: ListScreenProps) {
     firstChannelRef,
     playChannel,
     goToFullscreen,
+    stopCurrentChannel,
     handleLanguageSelect,
     handleSearch,
     navigateToHome,
@@ -39,9 +43,63 @@ export default function ListScreen({ navigation }: ListScreenProps) {
     setFocusedLanguageIndex,
     getChannelsByGenre,
     languages,
-  } = useListScreen({ navigation });
+  } = useListScreen({ navigation, route });
 
   const channelsByGenre = getChannelsByGenre();
+
+  // Component cleanup on unmount
+  React.useEffect(() => {
+    return () => {
+      console.log("ListScreen unmounting - final cleanup");
+      stopCurrentChannel();
+    };
+  }, [stopCurrentChannel]);
+
+  // Handle back button press to stop player and exit app
+  React.useEffect(() => {
+    const handleBackPress = () => {
+      // Stop current playing channel before exiting
+      console.log("Back button pressed - stopping player before exit");
+      stopCurrentChannel();
+
+      // Use setTimeout to ensure state is cleared before exiting
+      setTimeout(() => {
+        BackHandler.exitApp();
+      }, 100);
+
+      return true; // Always prevent default behavior
+    };
+
+    const backHandler = BackHandler.addEventListener(
+      "hardwareBackPress",
+      handleBackPress,
+    );
+
+    return () => backHandler.remove();
+  }, [navigation, stopCurrentChannel]);
+
+  // Handle app state changes to stop player when app goes to background
+  React.useEffect(() => {
+    const handleAppStateChange = (nextAppState: string) => {
+      console.log("ListScreen: App state changed to:", nextAppState);
+      if (nextAppState === "background") {
+        // Only stop when truly going to background, add delay to avoid race conditions
+        console.log("App going to background - stopping player after delay");
+        setTimeout(() => {
+          stopCurrentChannel();
+        }, 500);
+      }
+    };
+
+    const subscription = AppState.addEventListener(
+      "change",
+      handleAppStateChange,
+    );
+
+    return () => {
+      subscription?.remove();
+    };
+  }, [stopCurrentChannel]);
 
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: "#000" }}>
@@ -86,7 +144,7 @@ export default function ListScreen({ navigation }: ListScreenProps) {
                 letterSpacing: 1,
               }}
             >
-              JioTV
+              JTV
             </Text>
           </TouchableOpacity>
 
@@ -103,7 +161,7 @@ export default function ListScreen({ navigation }: ListScreenProps) {
                 borderColor: "#333",
                 width: 160,
               }}
-              placeholder="Search channels..."
+              placeholder="Search"
               placeholderTextColor="#999"
               value={search}
               onChangeText={handleSearch}

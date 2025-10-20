@@ -47,11 +47,11 @@ export const ChannelCard = forwardRef<any, ChannelCardProps>(
         <Image
           source={{ uri: item.logoUrl }}
           style={{
-            width: 105,
-            height: 85,
-            resizeMode: "cover",
-            backgroundColor: "rgba(255, 255, 255, 0.5)",
-            borderRadius: 8,
+            width: "90%",
+            height: "90%",
+            resizeMode: "contain",
+            backgroundColor: "rgba(255, 255, 255, 0.1)",
+            borderRadius: 6,
           }}
         />
       </TouchableOpacity>
