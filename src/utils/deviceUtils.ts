@@ -26,16 +26,6 @@ export const getDeviceInfo = (): DeviceInfo => {
   // Tablet detection - not applicable in this context, defaulting to false
   const isTablet = false;
 
-  console.log("Device Info:", {
-    width,
-    height,
-    platform: Platform.OS,
-    platformIsTV: Platform.isTV,
-    isMobile,
-    isTablet,
-    isTV,
-  });
-
   return {
     isMobile,
     isTablet,

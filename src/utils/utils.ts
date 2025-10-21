@@ -154,7 +154,6 @@ export async function setItem(key: string, value: any) {
 }
 
 export async function getItem(key: string) {
-  console.log("key", key);
   return AsyncStorage.getItem(key);
 }
 
@@ -394,7 +393,7 @@ function constructAbsoluteUrl(baseUrl: string, relativeUrl: string): string {
     );
     return new URL(relativeUrl, base.origin + basePath).href;
   } catch {
-    console.warn("Could not construct absolute URL for:", relativeUrl);
+    // Return original URL if construction fails
     return relativeUrl;
   }
 }
@@ -432,7 +431,6 @@ function createChannelFromSegment(
 
 export async function parseM3U8ToJSON(m3u8Url: string): Promise<Channel[]> {
   const { data } = await axios.get(m3u8Url, { responseType: "text" });
-  console.log("M3U8 data fetched", data.length, "characters");
 
   const manifest = parseM3U8Content(data);
 
@@ -440,8 +438,6 @@ export async function parseM3U8ToJSON(m3u8Url: string): Promise<Channel[]> {
   const { categories, languages } = await extractCategoriesAndLanguagesFromM3U8(
     data,
   );
-  console.log("Found categories:", categories);
-  console.log("Found languages:", languages);
 
   // Update config with new categories and languages
   updateConfigWithParsedData(categories, languages);
@@ -470,6 +466,5 @@ export async function parseM3U8ToJSON(m3u8Url: string): Promise<Channel[]> {
     });
   }
 
-  console.log("Parsed channels:", channels.length);
   return channels;
 }

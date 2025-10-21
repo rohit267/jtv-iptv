@@ -5,7 +5,6 @@ export class StorageService {
   static async clearAll(): Promise<void> {
     try {
       await AsyncStorage.clear();
-      console.log("AsyncStorage cleared successfully");
       Toast.show({
         type: "success",
         text1: "Storage Cleared",

@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { isMobileDevice } from "../utils/deviceUtils";
 import {
   Channel,
@@ -39,14 +39,9 @@ export const useListScreen = ({ navigation, route }: UseListScreenProps) => {
   useEffect(() => {
     if (route?.params?.shouldRestartPlayer && route?.params?.restartChannel) {
       const channelToRestart = route?.params?.restartChannel;
-      console.log(
-        "Received restart request for channel:",
-        channelToRestart?.channel_name,
-      );
 
       // Only restart on mobile devices or when forced embedded mode
       if (isMobileDevice() || forceEmbeddedMode) {
-        console.log("Restarting embedded player from route params");
         setTimeout(() => {
           setCurrentPlayingChannel(channelToRestart);
         }, 100);
@@ -63,16 +58,11 @@ export const useListScreen = ({ navigation, route }: UseListScreenProps) => {
   // Handle navigation focus/blur for fullscreen exit functionality
   useEffect(() => {
     const unsubscribeFocus = navigation.addListener("focus", () => {
-      console.log("ListScreen focused - checking if returning from fullscreen");
-
       // Check if we have a stored channel from fullscreen and we're on mobile
       if (
         lastFullscreenChannelRef.current &&
         (isMobileDevice() || forceEmbeddedMode)
       ) {
-        console.log(
-          "Returning from fullscreen on mobile - restarting embedded player",
-        );
         const channelToRestart = lastFullscreenChannelRef.current;
         lastFullscreenChannelRef.current = null; // Clear the ref
 
@@ -84,7 +74,6 @@ export const useListScreen = ({ navigation, route }: UseListScreenProps) => {
     });
 
     const unsubscribeBlur = navigation.addListener("blur", () => {
-      console.log("ListScreen lost focus");
       // Don't automatically stop player here - let goToFullscreen handle it
     });
 
@@ -100,7 +89,6 @@ export const useListScreen = ({ navigation, route }: UseListScreenProps) => {
       if (!baseUrl) return;
 
       const channelData = await parseM3U8ToJSON(baseUrl);
-      console.log("Fetched channels:", channelData.length);
 
       setOriginalChannels(channelData);
       applyFilters(search, selectedLanguage.toString(), channelData);
@@ -120,46 +108,38 @@ export const useListScreen = ({ navigation, route }: UseListScreenProps) => {
 
   const fetchRecents = async () => {
     try {
-      console.log("Fetching recents");
       const oldRecents = await getItem("recents");
       if (oldRecents) {
         const parsed = JSON.parse(oldRecents) as Channel[];
-        console.log("Found recents:", parsed.length);
         setRecents([...new Set(parsed)].flat());
-      } else {
-        console.log("No recents found");
       }
     } catch (error) {
       console.error("Error fetching recents:", error);
     }
   };
 
-  const applyFilters = (
-    searchText: string,
-    language: string,
-    original?: Channel[],
-  ) => {
-    let filteredChannels = original || originalChannels;
+  const applyFilters = useCallback(
+    (searchText: string, language: string, original?: Channel[]) => {
+      let filteredChannels = original || originalChannels;
 
-    if (searchText.length) {
-      filteredChannels = filteredChannels.filter(item =>
-        item.channel_name.toLowerCase().includes(searchText.toLowerCase()),
-      );
-    }
+      if (searchText.length) {
+        filteredChannels = filteredChannels.filter(item =>
+          item.channel_name.toLowerCase().includes(searchText.toLowerCase()),
+        );
+      }
 
-    if (language && +language !== 0) {
-      filteredChannels = filteredChannels.filter(
-        item => item.channelLanguageId === +language,
-      );
-    }
+      if (language && +language !== 0) {
+        filteredChannels = filteredChannels.filter(
+          item => item.channelLanguageId === +language,
+        );
+      }
 
-    setChannels(filteredChannels);
-    console.log("Filtered channels:", filteredChannels.length);
-  };
+      setChannels(filteredChannels);
+    },
+    [originalChannels],
+  );
 
   const playChannel = async (item: Channel) => {
-    console.log("Playing channel:", item.channel_name);
-
     // Stop current channel first
     stopCurrentChannel();
 
@@ -167,32 +147,21 @@ export const useListScreen = ({ navigation, route }: UseListScreenProps) => {
     await addRecent(item);
 
     const isMobile = isMobileDevice();
-    console.log(
-      "Channel setup:",
-      item.channel_name,
-      "isMobile:",
-      isMobile,
-      "forceEmbedded:",
-      forceEmbeddedMode,
-    );
 
     // Check if mobile device or forced embedded mode
     if (isMobile || forceEmbeddedMode) {
       // On mobile or when forced, set the channel to play in the embedded player
-      console.log("Setting channel for embedded player");
       // Use a small delay to ensure the previous player is fully stopped
       setTimeout(() => {
         setCurrentPlayingChannel(item);
       }, 50);
     } else {
       // On TV/tablet, navigate to fullscreen player
-      console.log("Navigating to fullscreen player");
       navigation.navigate("player", { channel: item });
     }
   };
 
   const goToFullscreen = (channel: Channel) => {
-    console.log("goToFullscreen called with channel:", channel.channel_name);
     // Immediately stop and clear the embedded player to stop bandwidth usage
     setCurrentPlayingChannel(null);
     // Store channel for restart when coming back from fullscreen (mobile functionality)
@@ -202,7 +171,6 @@ export const useListScreen = ({ navigation, route }: UseListScreenProps) => {
   };
 
   const stopCurrentChannel = useCallback(() => {
-    console.log("Stopping current channel and clearing all refs");
     setCurrentPlayingChannel(null);
     lastFullscreenChannelRef.current = null;
     // Don't modify forceEmbeddedMode here as it's a user preference
@@ -232,21 +200,27 @@ export const useListScreen = ({ navigation, route }: UseListScreenProps) => {
     }
   };
 
-  const handleLanguageSelect = (index: number) => {
-    setSelectedLanguage(index);
-    applyFilters(search, index.toString());
-  };
+  const handleLanguageSelect = useCallback(
+    (index: number) => {
+      setSelectedLanguage(index);
+      applyFilters(search, index.toString());
+    },
+    [search, applyFilters],
+  );
 
-  const handleSearch = (text: string) => {
-    setSearch(text);
-    applyFilters(text, selectedLanguage.toString());
-  };
+  const handleSearch = useCallback(
+    (text: string) => {
+      setSearch(text);
+      applyFilters(text, selectedLanguage.toString());
+    },
+    [selectedLanguage, applyFilters],
+  );
 
-  const navigateToHome = () => {
+  const navigateToHome = useCallback(() => {
     navigation.navigate("home", { from: "list" });
-  };
+  }, [navigation]);
 
-  const getChannelsByGenre = () => {
+  const getChannelsByGenre = useMemo(() => {
     return config.genreMap
       .map(({ key, value }) => {
         const genreChannels = channels.filter(
@@ -259,7 +233,7 @@ export const useListScreen = ({ navigation, route }: UseListScreenProps) => {
         };
       })
       .filter(genre => genre.channels.length > 0);
-  };
+  }, [channels]);
 
   return {
     // State

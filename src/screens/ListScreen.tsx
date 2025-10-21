@@ -45,12 +45,11 @@ export default function ListScreen({ navigation, route }: ListScreenProps) {
     languages,
   } = useListScreen({ navigation, route });
 
-  const channelsByGenre = getChannelsByGenre();
+  const channelsByGenre = getChannelsByGenre;
 
   // Component cleanup on unmount
   React.useEffect(() => {
     return () => {
-      console.log("ListScreen unmounting - final cleanup");
       stopCurrentChannel();
     };
   }, [stopCurrentChannel]);
@@ -59,7 +58,6 @@ export default function ListScreen({ navigation, route }: ListScreenProps) {
   React.useEffect(() => {
     const handleBackPress = () => {
       // Stop current playing channel before exiting
-      console.log("Back button pressed - stopping player before exit");
       stopCurrentChannel();
 
       // Use setTimeout to ensure state is cleared before exiting
@@ -81,10 +79,8 @@ export default function ListScreen({ navigation, route }: ListScreenProps) {
   // Handle app state changes to stop player when app goes to background
   React.useEffect(() => {
     const handleAppStateChange = (nextAppState: string) => {
-      console.log("ListScreen: App state changed to:", nextAppState);
       if (nextAppState === "background") {
         // Only stop when truly going to background, add delay to avoid race conditions
-        console.log("App going to background - stopping player after delay");
         setTimeout(() => {
           stopCurrentChannel();
         }, 500);

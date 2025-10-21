@@ -8,8 +8,8 @@ interface ChannelCardProps {
   style?: ViewStyle;
 }
 
-export const ChannelCard = forwardRef<any, ChannelCardProps>(
-  ({ item, onPress, style }, ref) => {
+export const ChannelCard = React.memo(
+  forwardRef<any, ChannelCardProps>(({ item, onPress, style }, ref) => {
     const [focused, setFocused] = useState(false);
 
     const cardStyle: ViewStyle = {
@@ -56,5 +56,5 @@ export const ChannelCard = forwardRef<any, ChannelCardProps>(
         />
       </TouchableOpacity>
     );
-  },
+  }),
 );

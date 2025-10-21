@@ -8,8 +8,6 @@ export default function PlayerScreen(props: any) {
   const orientation = Orientation.getInitialOrientation();
 
   const handleExitFullscreen = (channel: any) => {
-    console.log("Exiting fullscreen for channel:", channel.channel_name);
-
     // Restore original orientation before navigation
     if (orientation === "PORTRAIT") {
       Orientation.lockToPortrait();
@@ -25,7 +23,6 @@ export default function PlayerScreen(props: any) {
   };
 
   useEffect(() => {
-    console.log("channel", channel);
     Orientation.lockToLandscape();
 
     const backHandler = BackHandler.addEventListener(

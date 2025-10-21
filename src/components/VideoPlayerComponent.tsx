@@ -1,4 +1,10 @@
-import React, { useCallback, useEffect, useRef, useState } from "react";
+import React, {
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
 import {
   AppState,
   Modal,
@@ -243,7 +249,6 @@ export const VideoPlayerComponent: React.FC<VideoPlayerComponentProps> = ({
   onFullscreen,
   onExitFullscreen,
 }) => {
-  const initialOrientation = useRef(Orientation.getInitialOrientation());
   const [retryCount, setRetryCount] = useState(0);
   const [videoKey, setVideoKey] = useState(0);
   const [shouldStopRetrying, setShouldStopRetrying] = useState(false);
@@ -266,19 +271,11 @@ export const VideoPlayerComponent: React.FC<VideoPlayerComponentProps> = ({
   const videoRef = useRef<any>(null);
   const [currentTime, setCurrentTime] = useState(0);
 
-  // Debug: Log when showControls changes
-  useEffect(() => {
-    console.log("showControls state changed to:", showControls);
-  }, [showControls]);
-
   const MAX_FAILURES_IN_WINDOW = 3;
   const TIME_WINDOW_MS = 10000; // 10 seconds
 
   const handleVideoError = (error: any) => {
-    console.log("Video error occurred:", error);
-
     if (shouldStopRetrying) {
-      console.log("Retry stopped due to too many recent failures");
       return;
     }
 
@@ -321,7 +318,6 @@ export const VideoPlayerComponent: React.FC<VideoPlayerComponentProps> = ({
 
   // Handle audio tracks callback
   const handleAudioTracks = (data: OnAudioTracksData) => {
-    console.log("Audio tracks available:", data.audioTracks);
     const tracks: AudioTrack[] = data.audioTracks.map((track, index) => ({
       index,
       title: track.title,
@@ -343,7 +339,6 @@ export const VideoPlayerComponent: React.FC<VideoPlayerComponentProps> = ({
 
   // Handle text tracks callback
   const handleTextTracks = (data: OnTextTracksData) => {
-    console.log("Text tracks available:", data.textTracks);
     const tracks: TextTrack[] = data.textTracks.map((track, index) => ({
       index,
       title: track.title,
@@ -365,7 +360,6 @@ export const VideoPlayerComponent: React.FC<VideoPlayerComponentProps> = ({
 
   // Handle audio track selection
   const handleSelectAudioTrack = (track: AudioTrack) => {
-    console.log("Selecting audio track:", track);
     setSelectedAudioTrack({
       type: SelectedTrackType.INDEX,
       value: track.index,
@@ -375,7 +369,6 @@ export const VideoPlayerComponent: React.FC<VideoPlayerComponentProps> = ({
 
   // Handle text track selection
   const handleSelectTextTrack = (track: TextTrack | null) => {
-    console.log("Selecting text track:", track);
     if (track) {
       setSelectedTextTrack({
         type: SelectedTrackType.INDEX,
@@ -389,30 +382,23 @@ export const VideoPlayerComponent: React.FC<VideoPlayerComponentProps> = ({
 
   // Handle controls visibility
   const showControlsTemporarily = useCallback(() => {
-    console.log("showControlsTemporarily called");
-
     // Always set controls to visible first
     setShowControls(true);
 
     // Clear any existing timeout
     if (controlsTimeoutRef.current) {
-      console.log("Clearing existing timeout");
       clearTimeout(controlsTimeoutRef.current);
       controlsTimeoutRef.current = null;
     }
 
     // Set new timeout to hide controls
-    console.log("Setting new timeout to hide controls in 3 seconds");
     controlsTimeoutRef.current = setTimeout(() => {
-      console.log("Timeout fired - hiding controls");
       setShowControls(false);
       controlsTimeoutRef.current = null;
     }, 3000);
   }, []);
 
   const handleVideoPress = () => {
-    console.log("🎬 VIDEO TAPPED! Current showControls:", showControls);
-    console.log("🎬 Touch event received successfully!");
     // Always show controls and reset timer when video is tapped
     showControlsTemporarily();
   };
@@ -426,7 +412,6 @@ export const VideoPlayerComponent: React.FC<VideoPlayerComponentProps> = ({
     if (videoRef.current) {
       const newTime = Math.max(0, currentTime - 10);
       videoRef.current.seek(newTime);
-      console.log(`Seeking backward to ${newTime}s`);
     }
     showControlsTemporarily();
   };
@@ -435,7 +420,6 @@ export const VideoPlayerComponent: React.FC<VideoPlayerComponentProps> = ({
     if (videoRef.current) {
       const newTime = currentTime + 10;
       videoRef.current.seek(newTime);
-      console.log(`Seeking forward to ${newTime}s`);
     }
     showControlsTemporarily();
   };
@@ -450,7 +434,6 @@ export const VideoPlayerComponent: React.FC<VideoPlayerComponentProps> = ({
   // Cleanup timeouts on unmount and stop video immediately
   useEffect(() => {
     return () => {
-      console.log("VideoPlayerComponent unmounting - stopping video");
       if (retryTimeoutRef.current) {
         clearTimeout(retryTimeoutRef.current);
       }
@@ -461,38 +444,25 @@ export const VideoPlayerComponent: React.FC<VideoPlayerComponentProps> = ({
       setIsPlaying(false);
       // Force video to stop by clearing the source
       if (videoRef.current) {
-        try {
-          videoRef.current.setNativeProps({ paused: true });
-        } catch (error) {
-          console.log("Error stopping video on unmount:", error);
-        }
+        videoRef.current.setNativeProps({ paused: true });
       }
     };
   }, []);
 
   // Show controls initially when component mounts
   useEffect(() => {
-    console.log("Component mounted, showing controls initially");
     showControlsTemporarily();
   }, []);
 
   // Handle app state changes (background/foreground)
   useEffect(() => {
     const handleAppStateChange = (nextAppState: string) => {
-      console.log("VideoPlayer: App state changed to:", nextAppState);
       if (nextAppState === "background" || nextAppState === "inactive") {
         // App is going to background or becoming inactive - stop video immediately
-        console.log(
-          "VideoPlayer: Stopping video due to app going to background",
-        );
         setIsPlaying(false);
         // Force stop the video by setting native props
         if (videoRef.current) {
-          try {
-            videoRef.current.setNativeProps({ paused: true });
-          } catch (error) {
-            console.log("Error forcing video pause:", error);
-          }
+          videoRef.current.setNativeProps({ paused: true });
         }
       }
     };
@@ -512,14 +482,10 @@ export const VideoPlayerComponent: React.FC<VideoPlayerComponentProps> = ({
     if (!navigation) return;
 
     const unsubscribeBlur = navigation.addListener("blur", () => {
-      console.log(
-        "Screen lost focus - pausing video and preparing for cleanup",
-      );
       setIsPlaying(false);
     });
 
     const unsubscribeFocus = navigation.addListener("focus", () => {
-      console.log("Screen gained focus - you can resume video manually");
       // Don't auto-resume, let user decide when to play
     });
 
@@ -545,12 +511,10 @@ export const VideoPlayerComponent: React.FC<VideoPlayerComponentProps> = ({
     setIsPlaying(true);
 
     // Show controls initially
-    console.log("Channel changed, showing controls");
     showControlsTemporarily();
   }, [channel.playUrl, showControlsTemporarily]);
 
   const handleFullscreenPress = () => {
-    console.log("Custom fullscreen button pressed");
     if (isFullscreen) {
       // Exiting fullscreen mode
       if (onExitFullscreen) {
@@ -565,7 +529,10 @@ export const VideoPlayerComponent: React.FC<VideoPlayerComponentProps> = ({
     }
   };
 
-  const hasMultipleTracks = audioTracks.length > 1 || textTracks.length > 0;
+  const hasMultipleTracks = useMemo(
+    () => audioTracks.length > 1 || textTracks.length > 0,
+    [audioTracks.length, textTracks.length],
+  );
 
   return (
     <View
@@ -590,8 +557,6 @@ export const VideoPlayerComponent: React.FC<VideoPlayerComponentProps> = ({
           selectedAudioTrack={selectedAudioTrack}
           selectedTextTrack={selectedTextTrack}
           onLoad={data => {
-            console.log("Video loaded:", data);
-            console.log("Video loaded, showing controls");
             showControlsTemporarily();
           }}
           onProgress={data => {

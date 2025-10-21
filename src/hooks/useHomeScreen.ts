@@ -20,6 +20,7 @@ export const useHomeScreen = ({ navigation, params }: UseHomeScreenProps) => {
   useEffect(() => {
     checkBaseUrl();
     loadSavedPlaylists();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const loadSavedPlaylists = useCallback(async () => {
@@ -31,7 +32,7 @@ export const useHomeScreen = ({ navigation, params }: UseHomeScreenProps) => {
     }
   }, []);
 
-  const checkBaseUrl = async () => {
+  const checkBaseUrl = useCallback(async () => {
     try {
       const baseUrl = await getItem("baseUrl");
       if (baseUrl && !params?.from) {
@@ -43,7 +44,7 @@ export const useHomeScreen = ({ navigation, params }: UseHomeScreenProps) => {
     } catch (error) {
       console.error("Error checking base URL:", error);
     }
-  };
+  }, [navigation, params]);
 
   const handleConnect = async () => {
     if (!url.trim()) {
@@ -73,7 +74,7 @@ export const useHomeScreen = ({ navigation, params }: UseHomeScreenProps) => {
     }
   };
 
-  const handleClearStorage = async () => {
+  const handleClearStorage = useCallback(async () => {
     try {
       await StorageService.clearAll();
       await PlaylistManager.clearAllPlaylists();
@@ -81,7 +82,7 @@ export const useHomeScreen = ({ navigation, params }: UseHomeScreenProps) => {
     } catch (error) {
       console.error("Error clearing storage:", error);
     }
-  };
+  }, []);
 
   const handleOpenPlaylist = useCallback(
     async (playlist: SavedPlaylist) => {
