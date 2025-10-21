@@ -1,97 +1,281 @@
-This is a new [**React Native**](https://reactnative.dev) project, bootstrapped using [`@react-native-community/cli`](https://github.com/react-native-community/cli).
+# JTV IPTV Player
 
-# Getting Started
+A modern, feature-rich IPTV player built with React Native for Android TV and mobile devices. JTV supports M3U/M3U8 playlists with advanced channel management, multi-language support, and a TV-optimized interface.
 
-> **Note**: Make sure you have completed the [Set Up Your Environment](https://reactnative.dev/docs/set-up-your-environment) guide before proceeding.
+## 🚀 Features
 
-## Step 1: Start Metro
+### Core Functionality
 
-First, you will need to run **Metro**, the JavaScript build tool for React Native.
+- **M3U/M3U8 Playlist Support**: Load IPTV channels from any M3U/M3U8 playlist URL
+- **Multi-Platform**: Optimized for both Android TV and mobile devices
+- **Video Streaming**: High-quality video playback with react-native-video
+- **Playlist Management**: Save, organize, and manage multiple playlists
+- **Channel Categorization**: Automatic categorization based on playlist metadata
 
-To start the Metro dev server, run the following command from the root of your React Native project:
+### Advanced Features
 
-```sh
-# Using npm
-npm start
+- **Multi-Language Support**: Supports 16+ languages including English, Hindi, Tamil, Telugu, and more
+- **Smart Filtering**: Filter channels by language and category
+- **TV Remote Control**: Full Android TV remote support with focus management
+- **Landscape Mode**: Automatic orientation handling for optimal viewing
+- **Persistent Storage**: Automatically saves playlists and preferences
+- **Toast Notifications**: User-friendly feedback for all actions
 
-# OR using Yarn
-yarn start
+### Channel Categories
+
+- Entertainment
+- Movies
+- News
+- Sports
+- Music
+- Kids
+- Lifestyle
+- Devotional
+- Business
+- Educational
+- Shopping
+- Infotainment
+- And more...
+
+## 📱 Screenshots
+
+<div align="center">
+
+### Home Screen
+
+<img src="assets/screenshots/Screenshot_1761027340.png" width="300" alt="Home Screen - URL Input">
+<img src="assets/screenshots/Screenshot_1761027344.png" width="300" alt="Home Screen - Playlist Management">
+
+_Clean, TV-optimized interface with default language selector, playlist management, and easy URL input_
+
+### Channel List
+
+<img src="assets/screenshots/Screenshot_1761027349.png" width="300" alt="Channel List View">
+<img src="assets/screenshots/Screenshot_1761027360.png" width="300" alt="Channel Grid with Categories">
+
+_Grid layout optimized for TV navigation with channel logos, language filtering, and smooth scrolling_
+
+### Video Player
+
+<img src="assets/screenshots/Screenshot_1761027367.png" width="300" alt="Video Player Interface">
+<img src="assets/screenshots/Screenshot_1761027372.png" width="300" alt="Video Player Controls">
+
+_Full-screen playback with landscape orientation, hardware controls, and seamless channel switching_
+
+</div>
+
+## 🛠️ Technical Stack
+
+- **Framework**: React Native with React Native TVOS
+- **Navigation**: React Navigation 7
+- **Video Player**: react-native-video
+- **Storage**: AsyncStorage for data persistence
+- **State Management**: React Hooks
+- **UI Components**: Custom TV-optimized components
+- **Language**: TypeScript
+
+## 📋 Requirements
+
+- **Node.js**: >= 20.0.0
+- **React Native**: 0.82+
+- **Android**: API Level 21+ (Android 5.0+)
+- **Android TV**: API Level 21+ (Android TV 5.0+)
+
+## 🚀 Installation & Setup
+
+### Prerequisites
+
+Make sure you have completed the [React Native environment setup](https://reactnative.dev/docs/set-up-your-environment) before proceeding.
+
+```bash
+# Install Node.js (version 22 or higher)
+# Install Android Studio and Android SDK
+# Install React Native CLI
+npm install -g pnpm
+npm install -g react-native-cli
 ```
 
-## Step 2: Build and run your app
+### Clone and Install
 
-With Metro running, open a new terminal window/pane from the root of your React Native project, and use one of the following commands to build and run your Android or iOS app:
+````bash
+# Clone the repository
+git clone <repository-url>
+cd jiotvnew
 
-### Android
+# Install dependencies
+pnpm install
+```bash
+# For regular Android devices
+pnpm android
 
-```sh
-# Using npm
-npm run android
+# For Android TV devices
+pnpm run build:tv
+pnpm run install:android
+````
 
-# OR using Yarn
-yarn android
-```
+### iOS Setup (if applicable)
 
-### iOS
-
-For iOS, remember to install CocoaPods dependencies (this only needs to be run on first clone or after updating native deps).
-
-The first time you create a new project, run the Ruby bundler to install CocoaPods itself:
-
-```sh
-bundle install
-```
-
-Then, and every time you update your native dependencies, run:
-
-```sh
-bundle exec pod install
-```
-
-For more information, please visit [CocoaPods Getting Started guide](https://guides.cocoapods.org/using/getting-started.html).
-
-```sh
-# Using npm
+```bash
+cd ios
+pod install
+cd ..
 npm run ios
-
-# OR using Yarn
-yarn ios
 ```
 
-If everything is set up correctly, you should see your new app running in the Android Emulator, iOS Simulator, or your connected device.
+## 🎮 Usage
 
-This is one way to run your app — you can also build it directly from Android Studio or Xcode.
+### Adding Playlists
 
-## Step 3: Modify your app
+1. Launch the app
+2. Enter your M3U/M3U8 playlist URL
+3. Select your preferred default language
+4. Tap "Connect & Save" to load channels
 
-Now that you have successfully run the app, let's make changes!
+### Managing Playlists
 
-Open `App.tsx` in your text editor of choice and make some changes. When you save, your app will automatically update and reflect these changes — this is powered by [Fast Refresh](https://reactnative.dev/docs/fast-refresh).
+- **View Saved Playlists**: Tap "Manage Playlists" on the home screen
+- **Delete Playlists**: Use the delete button on individual playlists
+- **Clear All Data**: Use "Clear All Data" to reset the app
 
-When you want to forcefully reload, for example to reset the state of your app, you can perform a full reload:
+### Watching Channels
 
-- **Android**: Press the <kbd>R</kbd> key twice or select **"Reload"** from the **Dev Menu**, accessed via <kbd>Ctrl</kbd> + <kbd>M</kbd> (Windows/Linux) or <kbd>Cmd ⌘</kbd> + <kbd>M</kbd> (macOS).
-- **iOS**: Press <kbd>R</kbd> in iOS Simulator.
+1. Select a playlist from your saved playlists
+2. Use language filters to find channels in your preferred language
+3. Browse channels by category
+4. Tap any channel to start playback
+5. Use TV remote or device controls for navigation
 
-## Congratulations! :tada:
+### TV Navigation
 
-You've successfully run and modified your React Native App. :partying_face:
+- **D-Pad**: Navigate through channels and UI elements
+- **Select/OK**: Play selected channel or confirm actions
+- **Back**: Return to previous screen or exit fullscreen
+- **Menu**: Access additional options (where available)
 
-### Now what?
+## 🔧 Configuration
 
-- If you want to add this new React Native code to an existing application, check out the [Integration guide](https://reactnative.dev/docs/integration-with-existing-apps).
-- If you're curious to learn more about React Native, check out the [docs](https://reactnative.dev/docs/getting-started).
+### Supported Languages
+
+The app supports automatic language detection from M3U8 playlists and includes:
+
+- English, Hindi, Marathi, Punjabi, Urdu
+- Bengali, Malayalam, Tamil, Gujarati, Odia
+- Telugu, Bhojpuri, Kannada, Assamese
+- Nepali, French
+
+### Custom Categories
+
+Categories are automatically detected from playlist metadata but can include:
+
+- Entertainment, Movies, News, Sports
+- Music, Kids, Lifestyle, Devotional
+- Business, Educational, Shopping
+- And custom categories from your playlists
+
+## 📁 Project Structure
+
+```
+src/
+├── components/          # Reusable UI components
+│   ├── ui/             # Styled UI components
+│   └── layout/         # Layout components
+├── hooks/              # Custom React hooks
+├── screens/            # Screen components
+│   ├── HomeScreen.tsx  # Main playlist management
+│   ├── ListScreen.tsx  # Channel list and filtering
+│   └── PlayerScreen.tsx # Video player
+├── services/           # Business logic services
+│   ├── PlaylistManager.ts # Playlist CRUD operations
+│   └── StorageService.ts  # Data persistence
+└── utils/              # Utility functions and configuration
+```
+
+## 🛠️ Build Commands
+
+```bash
+# Development
+npm start                # Start Metro bundler
+npm run android         # Run on Android device/emulator
+npm run ios            # Run on iOS device/simulator
+
+# Production
+npm run build:android   # Build Android APK
+npm run build:tv       # Build Android TV APK
+npm run install:android # Install release APK
+```
+
+## 📝 API Reference
+
+### PlaylistManager
+
+- `getSavedPlaylists()`: Retrieve all saved playlists
+- `savePlaylist(url, name?)`: Save a new playlist
+- `deletePlaylist(id)`: Remove a playlist
+- `clearAllPlaylists()`: Clear all saved data
+
+### M3U8 Parser
+
+- `parseM3U8ToJSON(url)`: Parse M3U8 playlist to channel objects
+- `extractCategoriesAndLanguagesFromM3U8()`: Extract metadata
+- `updateConfigWithParsedData()`: Update app configuration
+
+## 🐛 Troubleshooting
+
+### Common Issues
+
+**Playlist not loading**
+
+- Verify the M3U8 URL is accessible
+- Check internet connection
+- Ensure URL returns valid M3U8 content
+
+**Video not playing**
+
+- Verify stream URLs are accessible
+- Check if streams require authentication
+- Try different channels from the same playlist
+
+**TV navigation issues**
+
+- Ensure you're using an Android TV device
+- Check that focus indicators are visible
+- Use D-pad navigation instead of touch
+
+**App crashes on startup**
+
+- Clear app data and cache
+- Reinstall the application
+- Check device compatibility
 
 # Troubleshooting
 
-If you're having issues getting the above steps to work, see the [Troubleshooting](https://reactnative.dev/docs/troubleshooting) page.
+## 🤝 Contributing
 
-# Learn More
+1. Fork the repository
+2. Create a feature branch (`git checkout -b feature/amazing-feature`)
+3. Commit your changes (`git commit -m 'Add amazing feature'`)
+4. Push to the branch (`git push origin feature/amazing-feature`)
+5. Open a Pull Request
 
-To learn more about React Native, take a look at the following resources:
+## 📄 License
 
-- [React Native Website](https://reactnative.dev) - learn more about React Native.
-- [Getting Started](https://reactnative.dev/docs/environment-setup) - an **overview** of React Native and how setup your environment.
-- [Learn the Basics](https://reactnative.dev/docs/getting-started) - a **guided tour** of the React Native **basics**.
-- [Blog](https://reactnative.dev/blog) - read the latest official React Native **Blog** posts.
-- [`@facebook/react-native`](https://github.com/facebook/react-native) - the Open Source; GitHub **repository** for React Native.
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+
+## 🙏 Acknowledgments
+
+- React Native community for excellent libraries
+- React Native TVOS for Android TV support
+- Contributors and testers who helped improve the app
+
+## 📞 Support
+
+For support, please:
+
+1. Check the troubleshooting section above
+2. Search existing issues in the repository
+3. Create a new issue with detailed information
+4. Include device information and steps to reproduce
+
+---
+
+**JTV IPTV Player** - Your gateway to seamless IPTV streaming on Android TV and mobile devices.

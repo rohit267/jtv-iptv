@@ -1,14 +1,8 @@
-import React, {
-  useCallback,
-  useEffect,
-  useMemo,
-  useRef,
-  useState,
-} from "react";
+import React, { useEffect, useRef, useState } from "react";
 import {
   AppState,
+  FlatList,
   Modal,
-  ScrollView,
   StyleSheet,
   Text,
   TouchableOpacity,
@@ -21,7 +15,6 @@ import type {
   SelectedTrack,
 } from "react-native-video";
 import Video, { SelectedTrackType } from "react-native-video";
-import { isMobileDevice } from "../utils/deviceUtils";
 
 interface AudioTrack {
   index: number;
@@ -53,194 +46,6 @@ interface VideoPlayerComponentProps {
   onExitFullscreen?: (channel: any) => void;
 }
 
-// Custom fullscreen button component
-const CustomFullscreenButton: React.FC<{
-  onPress: () => void;
-  isFullscreen: boolean;
-}> = ({ onPress, isFullscreen }) => {
-  // Don't show fullscreen button in fullscreen mode unless it's mobile
-  if (isFullscreen && !isMobileDevice()) return null;
-
-  return (
-    <TouchableOpacity
-      onPress={onPress}
-      style={{
-        position: "absolute",
-        top: 5,
-        right: 5,
-        backgroundColor: "rgba(0,0,0,0.7)",
-        paddingHorizontal: 6,
-        paddingVertical: 4,
-        borderRadius: 3,
-        zIndex: 1001,
-      }}
-      activeOpacity={0.7}
-    >
-      <Text style={{ color: "#fff", fontSize: 12 }}>
-        {isFullscreen ? "⊡" : "⛶"}
-      </Text>
-    </TouchableOpacity>
-  );
-};
-
-// Language selector button component
-const LanguageSelectorButton: React.FC<{
-  onPress: () => void;
-  hasMultipleTracks: boolean;
-}> = ({ onPress, hasMultipleTracks }) => {
-  if (!hasMultipleTracks) return null;
-
-  return (
-    <TouchableOpacity
-      onPress={onPress}
-      style={{
-        position: "absolute",
-        bottom: 20,
-        left: 20,
-        backgroundColor: "rgba(0,0,0,0.7)",
-        paddingHorizontal: 12,
-        paddingVertical: 8,
-        borderRadius: 20,
-        zIndex: 1001,
-        minWidth: 40,
-        alignItems: "center",
-        justifyContent: "center",
-      }}
-      activeOpacity={0.7}
-    >
-      <Text style={{ color: "#fff", fontSize: 14, textAlign: "center" }}>
-        ⚙
-      </Text>
-    </TouchableOpacity>
-  );
-};
-
-// Language selector modal component
-const LanguageSelectorModal: React.FC<{
-  visible: boolean;
-  onClose: () => void;
-  audioTracks: AudioTrack[];
-  textTracks: TextTrack[];
-  onSelectAudioTrack: (track: AudioTrack) => void;
-  onSelectTextTrack: (track: TextTrack | null) => void;
-  selectedAudioTrack?: AudioTrack;
-  selectedTextTrack?: TextTrack | null;
-}> = ({
-  visible,
-  onClose,
-  audioTracks,
-  textTracks,
-  onSelectAudioTrack,
-  onSelectTextTrack,
-  selectedAudioTrack,
-  selectedTextTrack,
-}) => {
-  return (
-    <Modal
-      visible={visible}
-      transparent={true}
-      animationType="fade"
-      onRequestClose={onClose}
-    >
-      <View style={modalStyles.overlay}>
-        <View style={modalStyles.container}>
-          <View style={modalStyles.header}>
-            <Text style={modalStyles.title}>Language & Subtitles</Text>
-            <TouchableOpacity onPress={onClose} style={modalStyles.closeButton}>
-              <Text style={modalStyles.closeText}>✕</Text>
-            </TouchableOpacity>
-          </View>
-
-          <ScrollView style={modalStyles.content}>
-            {/* Audio Tracks Section */}
-            {audioTracks.length > 0 && (
-              <View style={modalStyles.section}>
-                <Text style={modalStyles.sectionTitle}>Audio Language</Text>
-                {audioTracks.map(track => (
-                  <TouchableOpacity
-                    key={`audio-${track.index}`}
-                    style={[
-                      modalStyles.trackItem,
-                      selectedAudioTrack?.index === track.index &&
-                        modalStyles.selectedTrack,
-                    ]}
-                    onPress={() => onSelectAudioTrack(track)}
-                  >
-                    <Text
-                      style={[
-                        modalStyles.trackText,
-                        selectedAudioTrack?.index === track.index &&
-                          modalStyles.selectedTrackText,
-                      ]}
-                    >
-                      {track.title ||
-                        track.language ||
-                        `Track ${track.index + 1}`}
-                    </Text>
-                    {selectedAudioTrack?.index === track.index && (
-                      <Text style={modalStyles.checkmark}>✓</Text>
-                    )}
-                  </TouchableOpacity>
-                ))}
-              </View>
-            )}
-
-            {/* Subtitle Tracks Section */}
-            <View style={modalStyles.section}>
-              <Text style={modalStyles.sectionTitle}>Subtitles</Text>
-              <TouchableOpacity
-                style={[
-                  modalStyles.trackItem,
-                  !selectedTextTrack && modalStyles.selectedTrack,
-                ]}
-                onPress={() => onSelectTextTrack(null)}
-              >
-                <Text
-                  style={[
-                    modalStyles.trackText,
-                    !selectedTextTrack && modalStyles.selectedTrackText,
-                  ]}
-                >
-                  Off
-                </Text>
-                {!selectedTextTrack && (
-                  <Text style={modalStyles.checkmark}>✓</Text>
-                )}
-              </TouchableOpacity>
-              {textTracks.map(track => (
-                <TouchableOpacity
-                  key={`text-${track.index}`}
-                  style={[
-                    modalStyles.trackItem,
-                    selectedTextTrack?.index === track.index &&
-                      modalStyles.selectedTrack,
-                  ]}
-                  onPress={() => onSelectTextTrack(track)}
-                >
-                  <Text
-                    style={[
-                      modalStyles.trackText,
-                      selectedTextTrack?.index === track.index &&
-                        modalStyles.selectedTrackText,
-                    ]}
-                  >
-                    {track.title ||
-                      track.language ||
-                      `Subtitle ${track.index + 1}`}
-                  </Text>
-                  {selectedTextTrack?.index === track.index && (
-                    <Text style={modalStyles.checkmark}>✓</Text>
-                  )}
-                </TouchableOpacity>
-              ))}
-            </View>
-          </ScrollView>
-        </View>
-      </View>
-    </Modal>
-  );
-};
-
 export const VideoPlayerComponent: React.FC<VideoPlayerComponentProps> = ({
   channel,
   navigation,
@@ -256,20 +61,24 @@ export const VideoPlayerComponent: React.FC<VideoPlayerComponentProps> = ({
   const errorTimestampsRef = useRef<number[]>([]);
 
   // Track management state
-  const [audioTracks, setAudioTracks] = useState<AudioTrack[]>([]);
-  const [textTracks, setTextTracks] = useState<TextTrack[]>([]);
   const [selectedAudioTrack, setSelectedAudioTrack] = useState<
     SelectedTrack | undefined
   >();
   const [selectedTextTrack, setSelectedTextTrack] = useState<
     SelectedTrack | undefined
   >();
-  const [showLanguageSelector, setShowLanguageSelector] = useState(false);
   const [isPlaying, setIsPlaying] = useState(true);
-  const [showControls, setShowControls] = useState(true);
-  const controlsTimeoutRef = useRef<any>(null);
+  const [availableAudioTracks, setAvailableAudioTracks] = useState<
+    AudioTrack[]
+  >([]);
+  const [availableTextTracks, setAvailableTextTracks] = useState<TextTrack[]>(
+    [],
+  );
+  const [showLanguageSelector, setShowLanguageSelector] = useState(false);
+  const [selectorType, setSelectorType] = useState<"audio" | "subtitle">(
+    "audio",
+  );
   const videoRef = useRef<any>(null);
-  const [currentTime, setCurrentTime] = useState(0);
 
   const MAX_FAILURES_IN_WINDOW = 3;
   const TIME_WINDOW_MS = 10000; // 10 seconds
@@ -325,7 +134,8 @@ export const VideoPlayerComponent: React.FC<VideoPlayerComponentProps> = ({
       type: track.type,
       selected: track.selected,
     }));
-    setAudioTracks(tracks);
+
+    setAvailableAudioTracks(tracks);
 
     // Set initial selected track
     const selected = tracks.find(track => track.selected);
@@ -346,7 +156,8 @@ export const VideoPlayerComponent: React.FC<VideoPlayerComponentProps> = ({
       type: track.type as any,
       selected: track.selected,
     }));
-    setTextTracks(tracks);
+
+    setAvailableTextTracks(tracks);
 
     // Set initial selected track
     const selected = tracks.find(track => track.selected);
@@ -359,69 +170,68 @@ export const VideoPlayerComponent: React.FC<VideoPlayerComponentProps> = ({
   };
 
   // Handle audio track selection
-  const handleSelectAudioTrack = (track: AudioTrack) => {
+  const selectAudioTrack = (trackIndex: number) => {
     setSelectedAudioTrack({
       type: SelectedTrackType.INDEX,
-      value: track.index,
+      value: trackIndex,
     });
     setShowLanguageSelector(false);
   };
 
-  // Handle text track selection
-  const handleSelectTextTrack = (track: TextTrack | null) => {
-    if (track) {
-      setSelectedTextTrack({
-        type: SelectedTrackType.INDEX,
-        value: track.index,
-      });
-    } else {
-      setSelectedTextTrack({ type: SelectedTrackType.DISABLED });
-    }
+  // Handle subtitle track selection
+  const selectSubtitleTrack = (trackIndex: number) => {
+    setSelectedTextTrack({
+      type: SelectedTrackType.INDEX,
+      value: trackIndex,
+    });
     setShowLanguageSelector(false);
   };
 
-  // Handle controls visibility
-  const showControlsTemporarily = useCallback(() => {
-    // Always set controls to visible first
-    setShowControls(true);
-
-    // Clear any existing timeout
-    if (controlsTimeoutRef.current) {
-      clearTimeout(controlsTimeoutRef.current);
-      controlsTimeoutRef.current = null;
-    }
-
-    // Set new timeout to hide controls
-    controlsTimeoutRef.current = setTimeout(() => {
-      setShowControls(false);
-      controlsTimeoutRef.current = null;
-    }, 3000);
-  }, []);
-
-  const handleVideoPress = () => {
-    // Always show controls and reset timer when video is tapped
-    showControlsTemporarily();
+  // Disable subtitles
+  const disableSubtitles = () => {
+    setSelectedTextTrack({
+      type: SelectedTrackType.DISABLED,
+      value: undefined,
+    });
+    setShowLanguageSelector(false);
   };
 
-  const handlePlayPausePress = () => {
-    setIsPlaying(!isPlaying);
-    showControlsTemporarily();
+  // Open language selector
+  const openLanguageSelector = (type: "audio" | "subtitle") => {
+    setSelectorType(type);
+    setShowLanguageSelector(true);
   };
 
-  const handleSeekBackward = () => {
-    if (videoRef.current) {
-      const newTime = Math.max(0, currentTime - 10);
-      videoRef.current.seek(newTime);
-    }
-    showControlsTemporarily();
-  };
+  // Render track item
+  const renderTrackItem = ({ item }: { item: AudioTrack | TextTrack }) => {
+    const isSelected =
+      selectorType === "audio"
+        ? selectedAudioTrack?.value === item.index
+        : selectedTextTrack?.value === item.index;
 
-  const handleSeekForward = () => {
-    if (videoRef.current) {
-      const newTime = currentTime + 10;
-      videoRef.current.seek(newTime);
-    }
-    showControlsTemporarily();
+    return (
+      <TouchableOpacity
+        style={[styles.trackItem, isSelected && styles.selectedTrackItem]}
+        onPress={() => {
+          if (selectorType === "audio") {
+            selectAudioTrack(item.index);
+          } else {
+            selectSubtitleTrack(item.index);
+          }
+        }}
+      >
+        <Text
+          style={[styles.trackText, isSelected && styles.selectedTrackText]}
+        >
+          {item.title || item.language || `Track ${item.index + 1}`}
+        </Text>
+        {item.language && (
+          <Text style={styles.trackLanguage}>
+            {item.language.toUpperCase()}
+          </Text>
+        )}
+      </TouchableOpacity>
+    );
   };
 
   useEffect(() => {
@@ -437,9 +247,6 @@ export const VideoPlayerComponent: React.FC<VideoPlayerComponentProps> = ({
       if (retryTimeoutRef.current) {
         clearTimeout(retryTimeoutRef.current);
       }
-      if (controlsTimeoutRef.current) {
-        clearTimeout(controlsTimeoutRef.current);
-      }
       // Immediately stop video when component unmounts
       setIsPlaying(false);
       // Force video to stop by clearing the source
@@ -447,11 +254,6 @@ export const VideoPlayerComponent: React.FC<VideoPlayerComponentProps> = ({
         videoRef.current.setNativeProps({ paused: true });
       }
     };
-  }, []);
-
-  // Show controls initially when component mounts
-  useEffect(() => {
-    showControlsTemporarily();
   }, []);
 
   // Handle app state changes (background/foreground)
@@ -503,36 +305,13 @@ export const VideoPlayerComponent: React.FC<VideoPlayerComponentProps> = ({
     setVideoKey(prev => prev + 1);
 
     // Reset track state
-    setAudioTracks([]);
-    setTextTracks([]);
     setSelectedAudioTrack(undefined);
     setSelectedTextTrack(undefined);
+    setAvailableAudioTracks([]);
+    setAvailableTextTracks([]);
     setShowLanguageSelector(false);
     setIsPlaying(true);
-
-    // Show controls initially
-    showControlsTemporarily();
-  }, [channel.playUrl, showControlsTemporarily]);
-
-  const handleFullscreenPress = () => {
-    if (isFullscreen) {
-      // Exiting fullscreen mode
-      if (onExitFullscreen) {
-        onExitFullscreen(channel);
-      } else if (navigation) {
-        // Simply go back to the previous screen
-        navigation.goBack();
-      }
-    } else if (onFullscreen) {
-      // Entering fullscreen mode
-      onFullscreen(channel);
-    }
-  };
-
-  const hasMultipleTracks = useMemo(
-    () => audioTracks.length > 1 || textTracks.length > 0,
-    [audioTracks.length, textTracks.length],
-  );
+  }, [channel.playUrl]);
 
   return (
     <View
@@ -541,118 +320,101 @@ export const VideoPlayerComponent: React.FC<VideoPlayerComponentProps> = ({
         (isFullscreen ? styles.fullscreenPlayer : styles.embeddedPlayer)
       }
     >
-      <View style={styles.videoContainer}>
-        <Video
-          ref={videoRef}
-          key={videoKey} // Force remount on retry
-          source={{ uri: channel.playUrl }}
-          style={styles.videoPlayer}
-          paused={!isPlaying}
-          muted={false}
-          resizeMode={isFullscreen ? "contain" : "cover"}
-          poster={channel.logo || channel.image}
-          onError={handleVideoError}
-          onAudioTracks={handleAudioTracks}
-          onTextTracks={handleTextTracks}
-          selectedAudioTrack={selectedAudioTrack}
-          selectedTextTrack={selectedTextTrack}
-          onLoad={data => {
-            showControlsTemporarily();
-          }}
-          onProgress={data => {
-            setCurrentTime(data.currentTime);
-          }}
-        />
+      <Video
+        ref={videoRef}
+        key={videoKey} // Force remount on retry
+        source={{ uri: channel.playUrl }}
+        style={styles.videoPlayer}
+        controls={true} // Use default controls with custom overlay
+        paused={!isPlaying}
+        muted={false}
+        resizeMode={"contain"}
+        poster={channel.logo || channel.image}
+        onError={handleVideoError}
+        onAudioTracks={handleAudioTracks}
+        onTextTracks={handleTextTracks}
+        selectedAudioTrack={selectedAudioTrack}
+        selectedTextTrack={selectedTextTrack}
+        onLoad={(data: any) => {
+          console.log("Video loaded:", data);
+        }}
+        onProgress={(data: any) => {
+          // Progress tracking handled by default controls
+        }}
+        onPlaybackStateChanged={(data: any) => {
+          setIsPlaying(!data.isBuffering && data.isPlaying);
+        }}
+      />
 
-        {/* Touch overlay - positioned above video */}
-        <TouchableOpacity
-          activeOpacity={0}
-          onPress={handleVideoPress}
-          style={styles.touchOverlay}
-        />
-      </View>
-      {/* Custom Controls Overlay */}
-      {showControls && (
-        <View style={[styles.controlsOverlay, { zIndex: 1000 }]}>
-          {/* Center Screen Controls */}
-          <View style={styles.centerControls}>
-            {/* Seek Backward 10s */}
+      {/* Language selector buttons overlay */}
+      {(availableAudioTracks.length > 1 || availableTextTracks.length > 0) && (
+        <View style={styles.languageControlsOverlay}>
+          {availableAudioTracks.length > 1 && (
             <TouchableOpacity
-              onPress={handleSeekBackward}
-              style={styles.seekButton}
+              style={styles.languageButton}
+              onPress={() => openLanguageSelector("audio")}
             >
-              <Text style={styles.seekText}>◀◀</Text>
+              <Text style={styles.languageButtonText}>Audio</Text>
             </TouchableOpacity>
-
-            {/* Play/Pause Button */}
+          )}
+          {availableTextTracks.length > 0 && (
             <TouchableOpacity
-              onPress={handlePlayPausePress}
-              style={styles.centerPlayPauseButton}
+              style={styles.languageButton}
+              onPress={() => openLanguageSelector("subtitle")}
             >
-              <Text style={styles.centerPlayPauseText}>
-                {isPlaying ? "⏸" : "▶"}
-              </Text>
+              <Text style={styles.languageButtonText}>CC</Text>
             </TouchableOpacity>
-
-            {/* Seek Forward 10s */}
-            <TouchableOpacity
-              onPress={handleSeekForward}
-              style={styles.seekButton}
-            >
-              <Text style={styles.seekText}>▶▶</Text>
-            </TouchableOpacity>
-          </View>
-
-          {/* Bottom Control Bar */}
-          <View style={styles.bottomControlBar}>
-            {/* Channel Name */}
-            <View style={styles.channelNameContainer}>
-              <Text style={styles.channelNameText} numberOfLines={1}>
-                {channel.channel_name || "Unknown Channel"}
-              </Text>
-            </View>
-
-            {/* Settings Button */}
-            {hasMultipleTracks && (
-              <TouchableOpacity
-                onPress={() => setShowLanguageSelector(true)}
-                style={styles.settingsButton}
-              >
-                <Text style={styles.settingsText}>⚙</Text>
-              </TouchableOpacity>
-            )}
-
-            {/* Fullscreen Button */}
-            {(!isFullscreen || isMobileDevice()) && (
-              <TouchableOpacity
-                onPress={handleFullscreenPress}
-                style={styles.fullscreenButton}
-              >
-                <Text style={styles.fullscreenText}>
-                  {isFullscreen ? "⊡" : "⛶"}
-                </Text>
-              </TouchableOpacity>
-            )}
-          </View>
+          )}
         </View>
       )}
-      {/* Language Selector Modal */}
-      <LanguageSelectorModal
+
+      {/* Language selector modal */}
+      <Modal
         visible={showLanguageSelector}
-        onClose={() => setShowLanguageSelector(false)}
-        audioTracks={audioTracks}
-        textTracks={textTracks}
-        onSelectAudioTrack={handleSelectAudioTrack}
-        onSelectTextTrack={handleSelectTextTrack}
-        selectedAudioTrack={audioTracks.find(
-          t => selectedAudioTrack?.value === t.index,
-        )}
-        selectedTextTrack={
-          selectedTextTrack?.type === SelectedTrackType.DISABLED
-            ? null
-            : textTracks.find(t => selectedTextTrack?.value === t.index)
-        }
-      />
+        transparent={true}
+        animationType="fade"
+        onRequestClose={() => setShowLanguageSelector(false)}
+      >
+        <TouchableOpacity
+          style={styles.modalOverlay}
+          activeOpacity={1}
+          onPress={() => setShowLanguageSelector(false)}
+        >
+          <View style={styles.languageSelectorContainer}>
+            <View style={styles.languageSelectorHeader}>
+              <Text style={styles.languageSelectorTitle}>
+                {selectorType === "audio" ? "Audio Language" : "Subtitles"}
+              </Text>
+              <TouchableOpacity
+                style={styles.closeButton}
+                onPress={() => setShowLanguageSelector(false)}
+              >
+                <Text style={styles.closeButtonText}>×</Text>
+              </TouchableOpacity>
+            </View>
+
+            <FlatList
+              data={
+                selectorType === "audio"
+                  ? availableAudioTracks
+                  : availableTextTracks
+              }
+              keyExtractor={item => `${selectorType}-${item.index}`}
+              renderItem={renderTrackItem}
+              style={styles.tracksList}
+            />
+
+            {selectorType === "subtitle" && (
+              <TouchableOpacity
+                style={[styles.trackItem, styles.disableButton]}
+                onPress={disableSubtitles}
+              >
+                <Text style={styles.trackText}>Disable Subtitles</Text>
+              </TouchableOpacity>
+            )}
+          </View>
+        </TouchableOpacity>
+      </Modal>
     </View>
   );
 };
@@ -666,195 +428,100 @@ const styles = StyleSheet.create({
     height: 200,
     backgroundColor: "black",
   },
-  videoContainer: {
-    flex: 1,
-  },
-  videoTouchArea: {
-    flex: 1,
-  },
   videoPlayer: {
     flex: 1,
   },
-  controlsOverlay: {
+  languageControlsOverlay: {
     position: "absolute",
-    top: 0,
-    left: 0,
-    right: 0,
-    bottom: 0,
-    pointerEvents: "box-none",
-  },
-  touchOverlay: {
-    position: "absolute",
-    top: 0,
-    left: 0,
-    right: 0,
-    bottom: 0,
-    backgroundColor: "transparent",
-    zIndex: 500,
-  },
-  bottomControlBar: {
-    position: "absolute",
-    bottom: 0,
-    left: 0,
-    right: 0,
-    backgroundColor: "rgba(0,0,0,0.8)",
-    paddingHorizontal: 16,
-    paddingVertical: 4,
+    top: 10,
+    right: 10,
     flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "space-between",
-    zIndex: 1001,
+    gap: 8,
   },
-  channelNameContainer: {
-    flex: 1,
-    marginRight: 12,
+  languageButton: {
+    backgroundColor: "rgba(0, 0, 0, 0.7)",
+    paddingHorizontal: 12,
+    paddingVertical: 6,
+    borderRadius: 4,
+    borderWidth: 1,
+    borderColor: "rgba(255, 255, 255, 0.3)",
   },
-  channelNameText: {
-    color: "#fff",
-    fontSize: 13,
-    fontWeight: "500",
-  },
-  centerControls: {
-    position: "absolute",
-    top: "50%",
-    left: 0,
-    right: 0,
-    transform: [{ translateY: -25 }],
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "center",
-    zIndex: 999,
-  },
-  centerPlayPauseButton: {
-    backgroundColor: "rgba(0,0,0,0.7)",
-    borderRadius: 20,
-    width: 40,
-    height: 40,
-    alignItems: "center",
-    justifyContent: "center",
-    marginHorizontal: 12,
-  },
-  centerPlayPauseText: {
-    color: "#fff",
-    fontSize: 16,
-    fontWeight: "bold",
-    textShadowColor: "rgba(0,0,0,0.8)",
-    textShadowOffset: { width: 1, height: 1 },
-    textShadowRadius: 2,
-  },
-  seekButton: {
-    backgroundColor: "rgba(0,0,0,0.7)",
-    borderRadius: 18,
-    width: 40,
-    height: 36,
-    alignItems: "center",
-    justifyContent: "center",
-  },
-  seekText: {
-    color: "#fff",
+  languageButtonText: {
+    color: "white",
     fontSize: 12,
-    fontWeight: "bold",
-    textShadowColor: "rgba(0,0,0,0.8)",
-    textShadowOffset: { width: 1, height: 1 },
-    textShadowRadius: 2,
+    fontWeight: "600",
   },
-
-  settingsButton: {
-    paddingHorizontal: 12,
-    paddingVertical: 4,
-    alignItems: "center",
-    justifyContent: "center",
-  },
-  settingsText: {
-    color: "#fff",
-    fontSize: 14,
-  },
-  fullscreenButton: {
-    paddingHorizontal: 12,
-    paddingVertical: 4,
-    alignItems: "center",
-    justifyContent: "center",
-  },
-  fullscreenText: {
-    color: "#fff",
-    fontSize: 14,
-  },
-});
-
-const modalStyles = StyleSheet.create({
-  overlay: {
+  modalOverlay: {
     flex: 1,
-    backgroundColor: "rgba(0,0,0,0.8)",
+    backgroundColor: "rgba(0, 0, 0, 0.8)",
     justifyContent: "center",
     alignItems: "center",
   },
-  container: {
-    backgroundColor: "#2a2a2a",
-    borderRadius: 12,
-    width: "85%",
+  languageSelectorContainer: {
+    backgroundColor: "#1a1a1a",
+    borderRadius: 8,
+    width: "80%",
     maxWidth: 400,
     maxHeight: "70%",
+    borderWidth: 1,
+    borderColor: "#333",
   },
-  header: {
+  languageSelectorHeader: {
     flexDirection: "row",
     justifyContent: "space-between",
     alignItems: "center",
-    padding: 20,
+    padding: 16,
     borderBottomWidth: 1,
-    borderBottomColor: "#444",
+    borderBottomColor: "#333",
   },
-  title: {
-    color: "#fff",
+  languageSelectorTitle: {
+    color: "white",
     fontSize: 18,
     fontWeight: "600",
   },
   closeButton: {
-    padding: 4,
+    width: 30,
+    height: 30,
+    justifyContent: "center",
+    alignItems: "center",
+    borderRadius: 15,
+    backgroundColor: "rgba(255, 255, 255, 0.1)",
   },
-  closeText: {
-    color: "#fff",
-    fontSize: 18,
+  closeButtonText: {
+    color: "white",
+    fontSize: 20,
     fontWeight: "bold",
   },
-  content: {
-    padding: 0,
-  },
-  section: {
-    padding: 20,
-    borderBottomWidth: 1,
-    borderBottomColor: "#444",
-  },
-  sectionTitle: {
-    color: "#fff",
-    fontSize: 16,
-    fontWeight: "600",
-    marginBottom: 15,
+  tracksList: {
+    maxHeight: 300,
   },
   trackItem: {
     flexDirection: "row",
     justifyContent: "space-between",
     alignItems: "center",
-    paddingVertical: 12,
-    paddingHorizontal: 16,
-    marginVertical: 2,
-    borderRadius: 8,
-    backgroundColor: "transparent",
+    padding: 16,
+    borderBottomWidth: 1,
+    borderBottomColor: "#333",
   },
-  selectedTrack: {
+  selectedTrackItem: {
     backgroundColor: "#007AFF",
   },
   trackText: {
-    color: "#ccc",
+    color: "white",
     fontSize: 16,
     flex: 1,
   },
   selectedTrackText: {
-    color: "#fff",
-    fontWeight: "500",
+    fontWeight: "600",
   },
-  checkmark: {
-    color: "#fff",
-    fontSize: 16,
-    fontWeight: "bold",
+  trackLanguage: {
+    color: "#999",
+    fontSize: 12,
+    marginLeft: 8,
+  },
+  disableButton: {
+    backgroundColor: "#ff3b30",
+    margin: 16,
+    borderRadius: 4,
   },
 });

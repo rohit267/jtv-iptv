@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from "react";
 import Toast from "react-native-toast-message";
 import { PlaylistManager, SavedPlaylist } from "../services/PlaylistManager";
 import { StorageService } from "../services/StorageService";
-import { getItem } from "../utils/utils";
+import { getItem, setItem } from "../utils/utils";
 
 interface UseHomeScreenProps {
   navigation: any;
@@ -16,10 +16,12 @@ export const useHomeScreen = ({ navigation, params }: UseHomeScreenProps) => {
   const [loading, setLoading] = useState(false);
   const [savedPlaylists, setSavedPlaylists] = useState<SavedPlaylist[]>([]);
   const [showPlaylistView, setShowPlaylistView] = useState(false);
+  const [defaultLanguage, setDefaultLanguage] = useState(0); // 0 = "All" by default
 
   useEffect(() => {
     checkBaseUrl();
     loadSavedPlaylists();
+    loadDefaultLanguage();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -31,6 +33,29 @@ export const useHomeScreen = ({ navigation, params }: UseHomeScreenProps) => {
       console.error("Error loading saved playlists:", error);
     }
   }, []);
+
+  const loadDefaultLanguage = useCallback(async () => {
+    try {
+      const savedLanguage = await getItem("defaultLanguage");
+      if (savedLanguage) {
+        setDefaultLanguage(Number.parseInt(savedLanguage, 10));
+      }
+    } catch (error) {
+      console.error("Error loading default language:", error);
+    }
+  }, []);
+
+  const handleSetDefaultLanguage = useCallback(
+    async (languageIndex: number) => {
+      try {
+        setDefaultLanguage(languageIndex);
+        await setItem("defaultLanguage", languageIndex.toString());
+      } catch (error) {
+        console.error("Error saving default language:", error);
+      }
+    },
+    [],
+  );
 
   const checkBaseUrl = useCallback(async () => {
     try {
@@ -79,6 +104,7 @@ export const useHomeScreen = ({ navigation, params }: UseHomeScreenProps) => {
       await StorageService.clearAll();
       await PlaylistManager.clearAllPlaylists();
       setSavedPlaylists([]);
+      setDefaultLanguage(0); // Reset to "All" languages
     } catch (error) {
       console.error("Error clearing storage:", error);
     }
@@ -194,5 +220,7 @@ export const useHomeScreen = ({ navigation, params }: UseHomeScreenProps) => {
     handleClearAllPlaylists,
     handleTogglePlaylistView,
     handleConnectAndSave,
+    defaultLanguage,
+    setDefaultLanguage: handleSetDefaultLanguage,
   };
 };

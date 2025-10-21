@@ -28,8 +28,7 @@ export default function PlayerScreen(props: any) {
     const backHandler = BackHandler.addEventListener(
       "hardwareBackPress",
       () => {
-        // Always handle back press in fullscreen player
-        // This will restore orientation and navigate back with player restart
+        // Back press: exit fullscreen
         handleExitFullscreen(channel);
         return true; // Prevent default behavior
       },

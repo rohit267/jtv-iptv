@@ -1,5 +1,5 @@
 {
-  "name": "jiotvnew",
+  "name": "jtv",
   "version": "0.0.1",
   "private": true,
   "scripts": {
@@ -22,14 +22,16 @@
     "axios": "^1.12.2",
     "react": "19.1.1",
     "react-native": "npm:react-native-tvos@0.82.0-0",
+    "react-native-gesture-handler": "^2.28.0",
     "react-native-orientation-fixed": "^3.3.0",
+    "react-native-reanimated": "^4.1.3",
     "react-native-safe-area-context": "^5.5.2",
     "react-native-screens": "^4.17.1",
     "react-native-toast-message": "^2.3.3",
     "react-native-vector-icons": "^10.3.0",
     "react-native-video": "^6.17.0",
-    "react-native-video-controls": "^2.8.1",
-    "react-native-webview": "^13.16.0"
+    "react-native-webview": "^13.16.0",
+    "react-native-worklets": "^0.6.1"
   },
   "devDependencies": {
     "@babel/core": "^7.25.2",

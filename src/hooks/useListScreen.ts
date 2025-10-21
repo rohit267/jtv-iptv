@@ -17,7 +17,7 @@ export const useListScreen = ({ navigation, route }: UseListScreenProps) => {
   const [channels, setChannels] = useState<Channel[]>([]);
   const [originalChannels, setOriginalChannels] = useState<Channel[]>([]);
   const [recents, setRecents] = useState<Channel[]>([]);
-  const [selectedLanguage, setSelectedLanguage] = useState(0); // All languages as default
+  const [selectedLanguage, setSelectedLanguage] = useState(0); // Will be set from saved default
   const [search, setSearch] = useState("");
   const [loading, setLoading] = useState(true);
   const [headerFocused, setHeaderFocused] = useState(false);
@@ -33,7 +33,24 @@ export const useListScreen = ({ navigation, route }: UseListScreenProps) => {
   useEffect(() => {
     fetchChannelData();
     setTimeout(fetchRecents, 100);
+    loadDefaultLanguage();
   }, []);
+
+  const loadDefaultLanguage = async () => {
+    try {
+      const savedLanguage = await getItem("defaultLanguage");
+      if (savedLanguage) {
+        const languageIndex = Number.parseInt(savedLanguage, 10);
+        setSelectedLanguage(languageIndex);
+        // Apply the default language filter after channels are loaded
+        if (originalChannels.length > 0) {
+          applyFilters(search, languageIndex.toString(), originalChannels);
+        }
+      }
+    } catch (error) {
+      console.error("Error loading default language:", error);
+    }
+  };
 
   // Handle route params for fullscreen exit functionality
   useEffect(() => {
@@ -91,7 +108,17 @@ export const useListScreen = ({ navigation, route }: UseListScreenProps) => {
       const channelData = await parseM3U8ToJSON(baseUrl);
 
       setOriginalChannels(channelData);
-      applyFilters(search, selectedLanguage.toString(), channelData);
+
+      // Load default language and apply it
+      const savedLanguage = await getItem("defaultLanguage");
+      if (savedLanguage) {
+        const languageIndex = Number.parseInt(savedLanguage, 10);
+        setSelectedLanguage(languageIndex);
+        applyFilters(search, languageIndex.toString(), channelData);
+      } else {
+        applyFilters(search, selectedLanguage.toString(), channelData);
+      }
+
       setLoading(false);
 
       // Focus first channel after data loads
@@ -122,15 +149,23 @@ export const useListScreen = ({ navigation, route }: UseListScreenProps) => {
     (searchText: string, language: string, original?: Channel[]) => {
       let filteredChannels = original || originalChannels;
 
+      // Early return if no filters
+      if (!searchText.length && (!language || +language === 0)) {
+        setChannels(filteredChannels);
+        return;
+      }
+
       if (searchText.length) {
+        const searchLower = searchText.toLowerCase();
         filteredChannels = filteredChannels.filter(item =>
-          item.channel_name.toLowerCase().includes(searchText.toLowerCase()),
+          item.channel_name.toLowerCase().includes(searchLower),
         );
       }
 
       if (language && +language !== 0) {
+        const languageId = +language;
         filteredChannels = filteredChannels.filter(
-          item => item.channelLanguageId === +language,
+          item => item.channelLanguageId === languageId,
         );
       }
 
@@ -221,6 +256,8 @@ export const useListScreen = ({ navigation, route }: UseListScreenProps) => {
   }, [navigation]);
 
   const getChannelsByGenre = useMemo(() => {
+    if (!channels.length) return [];
+
     return config.genreMap
       .map(({ key, value }) => {
         const genreChannels = channels.filter(

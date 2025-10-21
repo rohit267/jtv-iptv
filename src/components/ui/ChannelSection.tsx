@@ -12,64 +12,83 @@ interface ChannelSectionProps {
   isFirstSection?: boolean;
 }
 
-export const ChannelSection: React.FC<ChannelSectionProps> = ({
-  title,
-  channels,
-  onChannelPress,
-  containerStyle,
-  firstChannelRef,
-  isFirstSection = false,
-}) => {
-  if (channels.length === 0) {
-    return null;
-  }
-
-  const renderChannelCard = ({
-    item,
-    index,
-  }: {
-    item: Channel;
-    index: number;
+export const ChannelSection: React.FC<ChannelSectionProps> = React.memo(
+  ({
+    title,
+    channels,
+    onChannelPress,
+    containerStyle,
+    firstChannelRef,
+    isFirstSection = false,
   }) => {
-    const isFirstChannelOfFirstSection = isFirstSection && index === 0;
+    const renderChannelCard = React.useCallback(
+      ({ item, index }: { item: Channel; index: number }) => {
+        const isFirstChannelOfFirstSection = isFirstSection && index === 0;
+
+        return (
+          <ChannelCard
+            item={item}
+            onPress={onChannelPress}
+            ref={isFirstChannelOfFirstSection ? firstChannelRef : null}
+          />
+        );
+      },
+      [isFirstSection, firstChannelRef, onChannelPress],
+    );
+
+    const keyExtractor = React.useCallback(
+      (item: Channel) => item.channel_id,
+      [],
+    );
+
+    const getItemLayout = React.useCallback(
+      (_data: any, index: number) => ({
+        length: 112, // Approximate width including margin
+        offset: 112 * index,
+        index,
+      }),
+      [],
+    );
+
+    if (channels.length === 0) {
+      return null;
+    }
 
     return (
-      <ChannelCard
-        item={item}
-        onPress={onChannelPress}
-        ref={isFirstChannelOfFirstSection ? firstChannelRef : null}
-      />
-    );
-  };
-
-  return (
-    <View
-      style={[
-        {
-          width: "100%",
-          height: 150,
-        },
-        containerStyle,
-      ]}
-    >
-      <Text
-        style={{
-          color: "#fff",
-          fontSize: 20,
-          fontWeight: "bold",
-          margin: 8,
-          letterSpacing: 0.5,
-        }}
+      <View
+        style={[
+          {
+            width: "100%",
+            height: 150,
+          },
+          containerStyle,
+        ]}
       >
-        {title}
-      </Text>
-      <FlatList
-        data={channels}
-        renderItem={renderChannelCard}
-        keyExtractor={item => item.channel_id}
-        horizontal={true}
-        showsHorizontalScrollIndicator={false}
-      />
-    </View>
-  );
-};
+        <Text
+          style={{
+            color: "#fff",
+            fontSize: 20,
+            fontWeight: "bold",
+            margin: 8,
+            letterSpacing: 0.5,
+          }}
+        >
+          {title}
+        </Text>
+        <FlatList
+          data={channels}
+          renderItem={renderChannelCard}
+          keyExtractor={keyExtractor}
+          horizontal={true}
+          showsHorizontalScrollIndicator={false}
+          removeClippedSubviews={true}
+          maxToRenderPerBatch={10}
+          updateCellsBatchingPeriod={50}
+          initialNumToRender={6}
+          windowSize={10}
+          getItemLayout={getItemLayout}
+        />
+      </View>
+    );
+  },
+);
